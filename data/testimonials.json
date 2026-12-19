@@ -1,50 +1,72 @@
 [
   {
-    "id": "ananya-verma",
-    "quote": "The trainers make you feel comfortable from day one. As a beginner in Kokar, I lost 8kg and finally enjoy consistent workouts.",
-    "name": "Ananya Verma",
-    "role": "Member • Functional Fitness",
-    "avatar": "https://i.pravatar.cc/100?img=47",
+    "id": "bhaskar-tiwari",
+    "quote": "Great gym with well-maintained equipment and a motivating atmosphere. The trainers are approachable and actually pay attention to form rather than just pushing generic routines. Clean space, good airflow, and zero unnecessary ego on the floor. Easily one of the best places to train consistently.",
+    "name": "Bhaskar Tiwari",
+    "avatar": "https://ui-avatars.com/api/?name=Bhaskar+Tiwari&background=e82b35&color=fff&bold=true&size=100",
     "stars": 5
   },
   {
-    "id": "rahul-kumar",
-    "quote": "The unisex community is motivating, Olympic equipment is unmatched in Ranchi, and every single lifting session feels purposeful.",
-    "name": "Rahul Kumar",
-    "role": "Strength Athlete • 2 Yrs Member",
-    "avatar": "https://i.pravatar.cc/100?img=12",
+    "id": "sandeep-kumar",
+    "quote": "Great equipment, clean facility, and a motivating environment. The gym floor is well-organized with plenty of free weights, squat racks, and modern cardio machines, so wait times are minimal even during peak hours. The locker rooms are consistently spotless, and the trainers are approachable and knowledgeable without being pushy. Easily one of the best fitness spaces in the area for both beginners and experienced lifters.",
+    "name": "Sandeep Kumar",
+    "avatar": "https://ui-avatars.com/api/?name=Sandeep+Kumar&background=0f1316&color=fff&bold=true&size=100",
     "stars": 5
   },
   {
-    "id": "sneha-gupta",
-    "quote": "Started with zero lifting experience. Certified coaches helped me correct anterior pelvic tilt and build real strength safely.",
-    "name": "Sneha Gupta",
-    "role": "Transformation Member",
-    "avatar": "https://i.pravatar.cc/100?img=44",
+    "id": "simran-kumari",
+    "quote": "Best gym in Kokar, Ranchi! All machines are new and well maintained. Very clean and good atmosphere for workout. Trainer is very helpful and guides properly. Highly recommended for both boys and girls!",
+    "name": "Simran Kumari",
+    "avatar": "https://ui-avatars.com/api/?name=Simran+Kumari&background=e82b35&color=fff&bold=true&size=100",
     "stars": 5
   },
   {
-    "id": "vikram-singh",
-    "quote": "Hit a 210kg deadlift PR under coach guidance! Clean hygienic space, power racks, and zero bro-science atmosphere.",
-    "name": "Vikram Singh",
-    "role": "Powerlifter • Kokar",
-    "avatar": "https://i.pravatar.cc/100?img=60",
+    "id": "anshu",
+    "quote": "Great atmosphere, good equipment, and the perfect environment for self-improvement. Highly recommended",
+    "name": "Anshu",
+    "avatar": "https://ui-avatars.com/api/?name=Anshu&background=0f1316&color=fff&bold=true&size=100",
     "stars": 5
   },
   {
-    "id": "pooja-mishra",
-    "quote": "Safe, empowering, and respectful environment for women. The steam room and private lockers make daily workouts a breeze.",
-    "name": "Pooja Mishra",
-    "role": "Morning Batch Member",
-    "avatar": "https://i.pravatar.cc/100?img=32",
+    "id": "kishlay-kumar-sarkar",
+    "quote": "The gym is really hygienic and the machines are really good and the owner bhaiya is just too great very supportive",
+    "name": "Kishlay Kumar Sarkar",
+    "avatar": "https://ui-avatars.com/api/?name=Kishlay+Kumar+Sarkar&background=e82b35&color=fff&bold=true&size=100",
     "stars": 5
   },
   {
-    "id": "amit-sharma",
-    "quote": "Desk job was killing my lower back. 4 months of mobility and functional rehab here and I am completely pain-free today.",
-    "name": "Amit Sharma",
-    "role": "IT Consultant • Kokar",
-    "avatar": "https://i.pravatar.cc/100?img=53",
+    "id": "daksh-singh",
+    "quote": "It was the most fabulous gym I ever went this is the best experience..!!",
+    "name": "Daksh Singh",
+    "avatar": "https://ui-avatars.com/api/?name=Daksh+Singh&background=0f1316&color=fff&bold=true&size=100",
+    "stars": 5
+  },
+  {
+    "id": "divya-shekhar",
+    "quote": "Great vibes, supportive trainer, and an amazing fitness environment truly a great place to fit 💪✌",
+    "name": "Divya Shekhar",
+    "avatar": "https://ui-avatars.com/api/?name=Divya+Shekhar&background=e82b35&color=fff&bold=true&size=100",
+    "stars": 5
+  },
+  {
+    "id": "pawan-kumar-thakur",
+    "quote": "Best gym Of Ranchi",
+    "name": "Pawan Kumar Thakur",
+    "avatar": "https://ui-avatars.com/api/?name=Pawan+Kumar+Thakur&background=0f1316&color=fff&bold=true&size=100",
+    "stars": 5
+  },
+  {
+    "id": "suraj-kumar",
+    "quote": "Top-quality equipment, great hygiene, and helpful trainers. Best gym experience in Ranchi!",
+    "name": "Suraj Kumar",
+    "avatar": "https://ui-avatars.com/api/?name=Suraj+Kumar&background=e82b35&color=fff&bold=true&size=100",
+    "stars": 5
+  },
+  {
+    "id": "rajveer-singh",
+    "quote": "Best gym in Kokar",
+    "name": "राजवीर सिंह",
+    "avatar": "https://ui-avatars.com/api/?name=Rajveer+Singh&background=0f1316&color=fff&bold=true&size=100",
     "stars": 5
   }
 ]

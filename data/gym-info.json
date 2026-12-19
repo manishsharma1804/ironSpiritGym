@@ -1,44 +1,52 @@
 {
   "location": {
-    "fullAddress": "Plot No. 42, Near Kokar Industrial Area, Kokar Chowk, Ranchi, Jharkhand - 834001"
+    "fullAddress": "HB Road, Khorha Toli, Opposite Yamaha Showroom, Ranchi - 834001"
   },
   "contact": {
     "phones": [
       {
-        "number": "+91 98351 24789",
+        "number": "+91 79036 13246",
         "label": "Front Desk & Enquiries"
       },
       {
-        "number": "+91 98351 24790",
+        "number": "+91 62048 38588",
+        "label": "Membership & Support"
+      },
+      {
+        "number": "+91 85819 37278",
         "label": "Trainer & Support Desk"
       }
     ],
     "whatsapps": [
       {
-        "number": "919835124789",
+        "number": "917903613246",
         "label": "Membership Enquiries",
         "message": "Hi Iron Spirit Gym! I am interested in joining the gym in Kokar. Please share fee and timing details."
       },
       {
-        "number": "919835124790",
+        "number": "916204838588",
+        "label": "Membership & Support",
+        "message": "Hi Iron Spirit Gym! I am interested in joining the gym. Please share fee and timing details."
+      },
+      {
+        "number": "918581937278",
         "label": "Trainer & Timings Support",
         "message": "Hi Iron Spirit Gym! I want information regarding gym slots and personal training."
       }
     ],
-    "email": "contact@ironspiritgym.com"
+    "email": "ironspiritunisexgym@gmail.com"
   },
   "timings": {
     "weekdays": {
-      "slots": "5:30 AM – 10:00 PM"
+      "slots": "5:00 AM – 11:00 AM & 3:30 PM – 8:30 PM"
     },
     "sunday": {
-      "slots": "6:00 AM – 12:00 PM (Morning Session)"
+      "slots": "Closed"
     }
   },
   "socials": {
     "instagram": "https://instagram.com/iron_spirit2026",
-    "facebook": "https://facebook.com",
-    "youtube": "https://youtube.com",
-    "googleReview": "https://maps.google.com/?q=Iron+Spirit+Gym+Kokar+Chowk+Ranchi"
+    "facebook": "https://facebook.com/ironspiritunisexgym",
+    "googleReview": "https://search.google.com/local/writereview?placeid=ChIJ22ov4czj9DkRJWHg0iO1GWk"
   }
 }

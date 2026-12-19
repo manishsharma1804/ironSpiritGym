@@ -111,7 +111,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         try {
           activeVideo.pause();
-        } catch (e) {}
+        } catch (e) { }
         activeVideo = null;
       }
     }
@@ -206,13 +206,13 @@ document.addEventListener('DOMContentLoaded', () => {
           slideTimer = null;
         }
         if (activeVideo) {
-          try { activeVideo.pause(); } catch (e) {}
+          try { activeVideo.pause(); } catch (e) { }
         }
       });
 
       heroSection.addEventListener('mouseleave', () => {
         if (activeVideo) {
-          activeVideo.play().catch(() => {});
+          activeVideo.play().catch(() => { });
         } else if (!slideTimer) {
           slideTimer = setTimeout(nextSlide, 7000);
         }
@@ -299,7 +299,7 @@ document.addEventListener('DOMContentLoaded', () => {
           setTimeout(resolve, 1500);
         });
       }
-    } catch (e) {}
+    } catch (e) { }
   }
 
   // Master Initializer
@@ -922,11 +922,14 @@ document.addEventListener('DOMContentLoaded', () => {
     if (addressDisplayEl) addressDisplayEl.textContent = location.fullAddress;
 
     const timingsWeekdayEl = document.getElementById('timings-weekday-display');
-    if (timingsWeekdayEl) timingsWeekdayEl.textContent = timings.weekdays.slots;
+    if (timingsWeekdayEl && timings?.weekdays?.slots) timingsWeekdayEl.textContent = timings.weekdays.slots;
 
-    // 6. Floating Feedback / Google Review Tab Link Binding
+    const timingsSundayEl = document.getElementById('timings-sunday-display');
+    if (timingsSundayEl && timings?.sunday?.slots) timingsSundayEl.textContent = timings.sunday.slots;
+
+    // 6. Floating Rate Us / Google Review Tab Link Binding
     const feedbackTab = document.getElementById('floating-feedback-tab');
-    const googleReviewUrl = state.gymInfo?.socials?.googleReview || state.gymInfo?.googleReview || state.gymInfo?.feedbackUrl || 'https://maps.google.com/?q=Iron+Spirit+Gym+Kokar+Chowk+Ranchi';
+    const googleReviewUrl = state.gymInfo?.socials?.googleReview || state.gymInfo?.googleReview || state.gymInfo?.feedbackUrl || 'https://search.google.com/local/writereview?placeid=ChIJ22ov4czj9DkRJWHg0iO1GWk';
     if (feedbackTab) {
       feedbackTab.setAttribute('href', googleReviewUrl);
     }
@@ -986,7 +989,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       if (linkEl) {
-        const fallbackWa = `https://wa.me/${state.gymInfo?.contact?.whatsapp || '919835124789'}?text=${encodeURIComponent('Hi Iron Spirit Gym! I am interested in the special offer.')}`;
+        const fallbackWa = `https://wa.me/${state.gymInfo?.contact?.whatsapp || '917903613246'}?text=${encodeURIComponent('Hi Iron Spirit Gym! I am interested in the special offer.')}`;
         linkEl.href = popup.link || fallbackWa;
       }
 
@@ -1045,7 +1048,7 @@ document.addEventListener('DOMContentLoaded', () => {
       lockScroll();
       try {
         history.pushState({ modalId, timestamp: Date.now() }, '');
-      } catch (err) {}
+      } catch (err) { }
       activeModals.push({ modalId, closeCallback });
     }
 
@@ -1060,7 +1063,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!options.fromPopstate && history.state && history.state.modalId === modalId) {
         try {
           history.back();
-        } catch (err) {}
+        } catch (err) { }
       }
     }
 
@@ -1273,7 +1276,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!container || !state.plans.length) return;
 
     const createPlanHTML = (plan, isClone = false) => {
-      const waUrl = `https://wa.me/${state.gymInfo?.contact?.whatsapp || '919835124789'}?text=${encodeURIComponent(plan.whatsappPrefill)}`;
+      const waUrl = `https://wa.me/${state.gymInfo?.contact?.whatsapp || '917903613246'}?text=${encodeURIComponent(plan.whatsappPrefill)}`;
 
       return `
         <div class="pricing-card ${plan.popular ? 'featured' : ''} ${isClone ? 'carousel-clone' : ''}">
@@ -1283,11 +1286,31 @@ document.addEventListener('DOMContentLoaded', () => {
             <p class="plan-desc">${plan.description}</p>
           </div>
           <div class="plan-price-wrap">
-            <div class="price-flex">
-              <span class="price-currency">${plan.currency}</span>
-              <span class="price-figure">${plan.price}</span>
-              <span class="price-original">${plan.currency}${plan.originalPrice}</span>
-            </div>
+            ${plan.cardioPrice && plan.nonCardioPrice ? `
+              <div class="plan-dual-prices">
+                <div class="dual-price-option">
+                  <span class="dual-price-label">Non-Cardio</span>
+                  <div class="dual-price-value">
+                    <span class="price-currency">${plan.currency}</span>
+                    <span class="dual-price-figure">${plan.nonCardioPrice}</span>
+                  </div>
+                </div>
+                <div class="dual-price-divider" aria-hidden="true"></div>
+                <div class="dual-price-option is-cardio">
+                  <span class="dual-price-label">Cardio</span>
+                  <div class="dual-price-value">
+                    <span class="price-currency">${plan.currency}</span>
+                    <span class="dual-price-figure">${plan.cardioPrice}</span>
+                  </div>
+                </div>
+              </div>
+            ` : `
+              <div class="price-flex">
+                <span class="price-currency">${plan.currency}</span>
+                <span class="price-figure">${plan.price}</span>
+                ${plan.originalPrice ? `<span class="price-original">${plan.currency}${plan.originalPrice}</span>` : ''}
+              </div>
+            `}
             <div class="price-cycle">${plan.billingCycle}</div>
           </div>
           <ul class="plan-features">
@@ -1754,18 +1777,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
     cardList.innerHTML = state.testimonials.map((t, index) => {
       const starIcons = '★'.repeat(t.stars || 5);
+      const delayStyle = `animation-delay: calc((var(--void-rotate-speed) / var(--void-count)) * -${index});`;
       return `
-        <li>
-          <div class="card" data-idx="${index}">
+        <li style="${delayStyle} z-index: ${totalCount - index};">
+          <div class="card" data-idx="${index}" style="${delayStyle}">
             <div class="card-inner">
               <div class="card-header">
                 <img class="card-avatar" src="${t.avatar || 'https://i.pravatar.cc/100?img=' + (index + 20)}" alt="${t.name}" loading="lazy" />
                 <div class="card-user-info">
                   <strong class="model-name">${t.name}</strong>
-                  <span class="card-role">${t.role}</span>
+                  <div class="card-stars">${starIcons}</div>
                 </div>
               </div>
-              <div class="card-stars">${starIcons}</div>
               <p class="card-quote">"${t.quote}"</p>
             </div>
           </div>
@@ -1801,7 +1824,6 @@ document.addEventListener('DOMContentLoaded', () => {
             <img class="review-modal-avatar" src="${item.avatar || 'https://i.pravatar.cc/100?img=47'}" alt="${item.name}" />
             <div class="review-modal-info">
               <h3 class="review-modal-name">${item.name}</h3>
-              <span class="review-modal-role">${item.role || 'Member'}</span>
               <div class="review-modal-stars-inline">${starIcons}</div>
             </div>
           </div>
@@ -1878,7 +1900,7 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       lastWhyUs = sessionStorage.getItem('ironspirit_last_whyus_anim');
       lastReview = sessionStorage.getItem('ironspirit_last_review_anim');
-    } catch (e) {}
+    } catch (e) { }
 
     // 1. Pick Video A for Why Us (avoiding last played in Why Us)
     const whyUsCandidates = (lastWhyUs && animations.length > 1)
@@ -1896,14 +1918,14 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       sessionStorage.setItem('ironspirit_last_whyus_anim', whyUsSelected);
       sessionStorage.setItem('ironspirit_last_review_anim', reviewSelected);
-    } catch (e) {}
+    } catch (e) { }
 
     // Play Why Us Video
     if (whyUsVideo && whyUsSelected) {
       whyUsVideo.src = encodeURI(whyUsSelected);
       whyUsVideo.load();
       const p1 = whyUsVideo.play();
-      if (p1 !== undefined) p1.catch(() => {});
+      if (p1 !== undefined) p1.catch(() => { });
     }
 
     // Play Testimonials Video
@@ -1911,7 +1933,7 @@ document.addEventListener('DOMContentLoaded', () => {
       reviewVideo.src = encodeURI(reviewSelected);
       reviewVideo.load();
       const p2 = reviewVideo.play();
-      if (p2 !== undefined) p2.catch(() => {});
+      if (p2 !== undefined) p2.catch(() => { });
     }
 
     // Performance Optimization: Pause video playback when offscreen (avoids mobile GPU & CPU throttling)
@@ -1921,7 +1943,7 @@ document.addEventListener('DOMContentLoaded', () => {
           entries.forEach(entry => {
             if (entry.isIntersecting) {
               const p = whyUsVideo.play();
-              if (p !== undefined) p.catch(() => {});
+              if (p !== undefined) p.catch(() => { });
             } else {
               whyUsVideo.pause();
             }
@@ -1934,7 +1956,7 @@ document.addEventListener('DOMContentLoaded', () => {
           entries.forEach(entry => {
             if (entry.isIntersecting) {
               const p = reviewVideo.play();
-              if (p !== undefined) p.catch(() => {});
+              if (p !== undefined) p.catch(() => { });
             } else {
               reviewVideo.pause();
             }
@@ -1966,10 +1988,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const mobileCounter = document.getElementById('faqs-counter-badge');
     if (!state.faqs.length) return;
 
-    // Desktop Accordion Render
+    // Desktop Accordion Render (Show first 5, expand rest with Show More button)
+    const INITIAL_VISIBLE_FAQS = 5;
+    const toggleWrap = document.getElementById('faqs-toggle-wrap');
+    const toggleBtn = document.getElementById('faqs-toggle-btn');
+    const toggleLabel = document.getElementById('faqs-toggle-label');
+
     if (desktopContainer) {
       desktopContainer.innerHTML = state.faqs.map((faq, index) => `
-        <div class="faq-item ${index === 0 ? 'active' : ''}">
+        <div class="faq-item ${index === 0 ? 'active' : ''} ${index >= INITIAL_VISIBLE_FAQS ? 'faq-item-extra' : ''}">
           <button class="faq-question-btn" type="button">
             <span>${faq.question}</span>
             <span class="faq-icon-toggle">+</span>
@@ -1992,6 +2019,28 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         });
       });
+
+      const hiddenCount = state.faqs.length - INITIAL_VISIBLE_FAQS;
+      if (toggleWrap && toggleBtn && toggleLabel && hiddenCount > 0) {
+        toggleWrap.style.display = 'flex';
+        toggleLabel.textContent = `Show More Questions (${hiddenCount})`;
+        toggleBtn.setAttribute('aria-expanded', 'false');
+
+        toggleBtn.addEventListener('click', () => {
+          const isExpanded = desktopContainer.classList.toggle('show-all');
+          toggleBtn.classList.toggle('is-expanded', isExpanded);
+          toggleBtn.setAttribute('aria-expanded', String(isExpanded));
+          toggleLabel.textContent = isExpanded ? 'Show Less' : `Show More Questions (${hiddenCount})`;
+
+          if (!isExpanded) {
+            desktopContainer.querySelectorAll('.faq-item.faq-item-extra.active').forEach(el => {
+              el.classList.remove('active');
+            });
+          }
+        });
+      } else if (toggleWrap) {
+        toggleWrap.style.display = 'none';
+      }
     }
 
     // FAQ Answer Drawer Modal Logic
@@ -2215,7 +2264,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Filter Buttons logic
     filterButtons.forEach(btn => {
-      btn.addEventListener('click', function() {
+      btn.addEventListener('click', function () {
         filterButtons.forEach(b => b.classList.remove('active'));
         this.classList.add('active');
         activeGalleryCategory = this.dataset.filter || 'all';
@@ -2397,7 +2446,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // Add click listeners to open Lightbox
       previewGrid.querySelectorAll('.gallery-card').forEach(card => {
-        card.addEventListener('click', function() {
+        card.addEventListener('click', function () {
           const globalIdx = parseInt(this.dataset.globalIdx, 10);
           openLightbox(globalIdx, state.gallery);
         });
@@ -2464,7 +2513,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }).join('');
 
         modalGrid.querySelectorAll('.vault-photo-tile').forEach(tile => {
-          tile.addEventListener('click', function() {
+          tile.addEventListener('click', function () {
             const globalIdx = parseInt(this.dataset.globalIdx, 10);
             openLightbox(globalIdx, state.gallery);
           });
@@ -2488,7 +2537,7 @@ document.addEventListener('DOMContentLoaded', () => {
             pageNumbersEl.innerHTML = pageHtml;
 
             pageNumbersEl.querySelectorAll('.vault-page-num-btn').forEach(btn => {
-              btn.addEventListener('click', function() {
+              btn.addEventListener('click', function () {
                 const targetPage = parseInt(this.dataset.page, 10);
                 if (targetPage !== vaultCurrentPage) {
                   vaultCurrentPage = targetPage;
@@ -2628,7 +2677,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     modalFilterBtns.forEach(btn => {
-      btn.addEventListener('click', function() {
+      btn.addEventListener('click', function () {
         modalFilterBtns.forEach(b => b.classList.remove('active'));
         this.classList.add('active');
         activeModalGalleryCategory = this.dataset.filter || 'all';
@@ -2653,7 +2702,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (!lightbox) return;
 
-    window.openLightbox = function(index, list = state.gallery) {
+    window.openLightbox = function (index, list = state.gallery) {
       if (!list || !list.length) return;
       currentLightboxList = list;
       currentLightboxIndex = ((index % list.length) + list.length) % list.length;
@@ -2872,7 +2921,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Click behavior
     navItems.forEach(item => {
-      item.addEventListener('click', function(e) {
+      item.addEventListener('click', function (e) {
         const sectionId = this.dataset.section;
         if (sectionId === 'offers') {
           e.preventDefault();
@@ -3074,20 +3123,27 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 17. Floating Feedback / Google Review Tab (Visible after scrolling past hero)
+  // 17. Floating Feedback / Google Review Tab + Desktop QR Button (Visible after scrolling past hero)
   function initFloatingFeedbackTab() {
+    const dock = document.getElementById('floating-feedback-dock');
     const tab = document.getElementById('floating-feedback-tab');
+    const qrBtn = document.getElementById('floating-feedback-qr-btn');
+    const qrModal = document.getElementById('review-qr-modal');
+    const qrCloseBtn = document.getElementById('review-qr-close-btn');
+    const qrImg = document.getElementById('review-qr-img');
+    const qrDirectLink = document.getElementById('review-qr-direct-link');
     const heroSection = document.getElementById('hero');
-    if (!tab) return;
+    const targetEl = dock || tab;
+    if (!targetEl) return;
 
     if (heroSection && 'IntersectionObserver' in window) {
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           heroSection.classList.toggle('animations-paused', !entry.isIntersecting);
           if (!entry.isIntersecting) {
-            tab.classList.add('is-visible');
+            targetEl.classList.add('is-visible');
           } else {
-            tab.classList.remove('is-visible');
+            targetEl.classList.remove('is-visible');
           }
         });
       }, { threshold: 0.15 });
@@ -3095,11 +3151,55 @@ document.addEventListener('DOMContentLoaded', () => {
     } else {
       window.addEventListener('scroll', () => {
         if (window.scrollY > 350) {
-          tab.classList.add('is-visible');
+          targetEl.classList.add('is-visible');
         } else {
-          tab.classList.remove('is-visible');
+          targetEl.classList.remove('is-visible');
         }
       }, { passive: true });
+    }
+
+    // Desktop QR Modal wiring (lazy-generates QR from gym-info.json googleReview URL)
+    if (qrBtn && qrModal) {
+      function openQrModal() {
+        const reviewUrl = state.gymInfo?.socials?.googleReview || tab?.getAttribute('href') || 'https://search.google.com/local/writereview?placeid=ChIJ22ov4czj9DkRJWHg0iO1GWk';
+        if (qrImg && !qrImg.getAttribute('src')) {
+          qrImg.setAttribute(
+            'src',
+            `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=8&data=${encodeURIComponent(reviewUrl)}`
+          );
+        }
+        if (qrDirectLink) {
+          qrDirectLink.setAttribute('href', reviewUrl);
+        }
+        qrModal.classList.add('active');
+        qrModal.setAttribute('aria-hidden', 'false');
+        ModalManager.open('review-qr-modal', (opts) => closeQrModal(opts));
+      }
+
+      function closeQrModal(opts = {}) {
+        qrModal.classList.remove('active');
+        qrModal.setAttribute('aria-hidden', 'true');
+        ModalManager.close('review-qr-modal', opts);
+      }
+
+      qrBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        openQrModal();
+      });
+
+      if (qrCloseBtn) {
+        qrCloseBtn.addEventListener('click', () => closeQrModal());
+      }
+
+      qrModal.addEventListener('click', (e) => {
+        if (e.target === qrModal) closeQrModal();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && qrModal.classList.contains('active')) {
+          closeQrModal();
+        }
+      });
     }
   }
 

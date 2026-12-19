@@ -9,7 +9,7 @@
   },
   {
     "question": "What are the gym timings in Kokar, Ranchi?",
-    "answer": "We are open Monday through Saturday from 5:30 AM to 10:00 PM. On Sundays, morning workout sessions are available from 6:00 AM to 12:00 PM."
+    "answer": "We are open Monday through Saturday from 5:00 AM to 11:00 AM and 3:30 PM to 8:30 PM. We are closed on Sundays."
   },
   {
     "question": "Can I freeze or pause my membership if I have exams or travel?",
@@ -22,5 +22,21 @@
   {
     "question": "How do I take a free trial or visit the gym before joining?",
     "answer": "You are welcome to visit us anytime during open hours! You can also click 'Inquire on WhatsApp' or 'Book Free Trial' on this page to let us know when you're coming for a free walkthrough and trial workout."
+  },
+  {
+    "question": "Do you offer short-term passes for travelers or short visits (like 1 day, 2 days, or 10 days)?",
+    "answer": "Yes! If you are visiting Ranchi or only need gym access for a limited time—such as 1 day, 2 days, a week, or 10 days—flexible short-term passes are available. Message us on WhatsApp or visit the front desk for current rates."
+  },
+  {
+    "question": "What should I bring for my workout?",
+    "answer": "Please bring a clean pair of sports shoes, a small workout towel, and a water bottle (RO drinking water is available inside). Comfortable athletic clothing is all you need to get started."
+  },
+  {
+    "question": "Is personal training available along with regular membership?",
+    "answer": "Yes, basic floor guidance is included with every membership. If you want dedicated 1-on-1 coaching, a custom workout plan, and closer form tracking, ask about personal training at the desk or on WhatsApp."
+  },
+  {
+    "question": "What payment methods do you accept?",
+    "answer": "We accept UPI (Google Pay, PhonePe, Paytm), cash, and standard bank/digital transfers right at the front desk."
   }
 ]

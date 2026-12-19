@@ -152,12 +152,14 @@ textarea::selection {
   z-index: -1;
   pointer-events: none;
   background-color: var(--bg-canvas);
-  background-image: 
+  background-image:
+    radial-gradient(circle at 85% 15%, rgba(232, 43, 53, 0.05) 0%, transparent 40%),
+    radial-gradient(circle at 10% 60%, rgba(255, 255, 255, 0.015) 0%, transparent 35%),
     radial-gradient(circle at 10% 20%, rgba(232, 43, 53, 0.035) 0%, transparent 40%),
     radial-gradient(circle at 90% 80%, rgba(232, 43, 53, 0.025) 0%, transparent 45%),
     radial-gradient(rgba(0, 0, 0, 0.05) 0.8px, transparent 0.8px);
-  background-size: 100% 100%, 100% 100%, 32px 32px;
-  background-position: 0 0, 0 0, 0 0;
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 32px 32px;
+  background-position: 0 0, 0 0, 0 0, 0 0, 0 0;
 }
 
 /* ==========================================================================
@@ -324,20 +326,7 @@ textarea::selection {
   100% { opacity: 1; }
 }
 
-/* Subtle background ambient mesh */
-body::before {
-  content: '';
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background-image: 
-    radial-gradient(circle at 85% 15%, rgba(232, 43, 53, 0.05) 0%, transparent 40%),
-    radial-gradient(circle at 10% 60%, rgba(255, 255, 255, 0.015) 0%, transparent 35%);
-  pointer-events: none;
-  z-index: 0;
-}
+/* Background mesh merged into .fixed-bg-canvas to avoid duplicate fixed layer */
 
 /* Container — Responsive & Scaled for Large Monitors & Projectors */
 .container {
@@ -395,7 +384,6 @@ a {
 .gsap-reveal {
   opacity: 0;
   transform: translateY(36px);
-  will-change: transform, opacity;
 }
 
 /* Skeleton fade-out transition */
@@ -838,13 +826,13 @@ a {
   -webkit-backdrop-filter: none;
   border-bottom: none;
   box-shadow: none;
-  transition: background 0.35s ease, backdrop-filter 0.35s ease, -webkit-backdrop-filter 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .site-header.scrolled {
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid rgba(0, 0, 0, 0.08);
   box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
 }
@@ -1545,6 +1533,11 @@ a {
 @keyframes heroFloatLogo {
   0% { transform: translateY(0px); }
   100% { transform: translateY(-8px); }
+}
+
+.hero-immersive-section.animations-paused .hero-slide-halo,
+.hero-immersive-section.animations-paused .hero-seamless-logo {
+  animation-play-state: paused;
 }
 
 /* Slide 2+: Full-Bleed Video Media */
@@ -3489,6 +3482,7 @@ a {
 }
 
 .gallery-card-media.media-loaded::before {
+  display: none;
   opacity: 0;
   visibility: hidden;
   animation: none;
@@ -3500,13 +3494,11 @@ a {
   object-fit: cover;
   display: block;
   opacity: 0;
-  filter: brightness(0.92) contrast(1.02);
-  transition: opacity 0.35s ease, filter 0.4s ease;
+  transition: opacity 0.28s ease;
 }
 
 .gallery-card:hover .gallery-card-img {
   transform: none;
-  filter: brightness(1.08) contrast(1.06) saturate(1.06);
 }
 
 .gallery-card-img.is-loaded {
@@ -3829,6 +3821,7 @@ html.init-vault-open #preloader {
 }
 
 .vault-photo-tile.media-loaded::before {
+  display: none;
   opacity: 0;
   visibility: hidden;
   animation: none;
@@ -4502,7 +4495,7 @@ html.init-vault-open #preloader {
 
 .testimonials-section .container {
   position: relative;
-  z-index: 1;
+  z-index: auto;
 }
 
 .void-wrapper {
@@ -4525,11 +4518,6 @@ html.init-vault-open #preloader {
   align-items: center;
   justify-content: center;
   user-select: none;
-  isolation: isolate;
-  transform: translateZ(0);
-  -webkit-transform: translateZ(0);
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
 }
 
 /* Left Side Athletic Animation Video (Random per refresh) */
@@ -4556,8 +4544,7 @@ html.init-vault-open #preloader {
   object-fit: contain;
   object-position: center center;
   transform: none;
-  mix-blend-mode: multiply;
-  filter: contrast(1.05) brightness(0.98);
+  filter: contrast(1.06) brightness(1.02);
   transition: opacity 0.4s ease;
 }
 
@@ -4592,10 +4579,16 @@ ul#card-list {
   z-index: 4;
 }
 
-/* Pause orbital animation only when hovering directly on a visible card on the right track */
+/* Pause orbital animation only when hovering directly on a visible card or when offscreen */
 ul#card-list:has(.card:hover) li,
-ul#card-list:has(.card:hover) li .card {
+ul#card-list:has(.card:hover) li .card,
+ul#card-list.orbit-paused li,
+ul#card-list.orbit-paused li .card {
   animation-play-state: paused !important;
+}
+
+ul#card-list.orbit-paused li {
+  will-change: auto;
 }
 
 /* Static state when only 1 review is present */
@@ -4630,8 +4623,6 @@ ul#card-list li {
   will-change: transform;
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
-  transform-style: preserve-3d;
-  -webkit-transform-style: preserve-3d;
 }
 
 ul#card-list li .card {
@@ -4646,14 +4637,10 @@ ul#card-list li .card {
   animation: rotateCCW var(--void-rotate-speed) linear infinite;
   pointer-events: auto;
   cursor: pointer;
-  will-change: transform;
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
-  transform-style: preserve-3d;
-  -webkit-transform-style: preserve-3d;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
   outline: 1px solid transparent;
   transform: translateZ(0);
 }
@@ -7029,17 +7016,7 @@ ul#card-list li .card:hover {
     display: none !important;
   }
 
-  /* Smooth Rendering & Mobile Hardware Optimization */
-  .amenities-section,
-  .plans-section,
-  .coaches-section,
-  .gallery-section,
-  .testimonials-section,
-  .faq-section,
-  .contact-section {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 550px;
-  }
+  /* Removed content-visibility: auto to prevent mobile scroll jumps/stutters at gallery & ScrollTrigger offset mismatches */
 
   /* Luxury Frosted Glass Mobile Bottom Navigation Bar */
   .mobile-bottom-nav {
@@ -7049,18 +7026,18 @@ ul#card-list li .card:hover {
     left: 0;
     right: 0;
     z-index: 950;
-    background: rgba(9, 12, 14, 0.92) !important;
-    backdrop-filter: blur(20px) saturate(180%) !important;
-    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+    background: rgba(9, 12, 14, 0.95) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
     border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
     box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.45) !important;
     padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
     transform: translateZ(0);
-    transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
   }
 
   .mobile-bottom-nav.scrolled {
-    background: rgba(255, 255, 255, 0.96) !important;
+    background: rgba(255, 255, 255, 0.97) !important;
     border-top: 1px solid rgba(0, 0, 0, 0.08) !important;
     box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08) !important;
   }

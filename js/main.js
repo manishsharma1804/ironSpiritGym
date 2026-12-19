@@ -62,7 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
         } else if (slide.type === 'video') {
           return `
             <div class="hero-slide ${isActive}" data-slide="${idx}">
-              <video class="hero-bg-media hero-bg-video" muted playsinline preload="auto">
+              <video class="hero-bg-media hero-bg-video" muted playsinline preload="metadata">
                 <source src="${slide.src}" type="video/mp4" />
               </video>
             </div>
@@ -477,6 +477,7 @@ document.addEventListener('DOMContentLoaded', () => {
             duration: 0.35,
             ease: 'power2.out',
             force3D: true,
+            clearProps: 'transform',
             scrollTrigger: {
               trigger: header,
               start: 'top 92%',
@@ -505,6 +506,7 @@ document.addEventListener('DOMContentLoaded', () => {
           stagger: 0.04,
           ease: 'power2.out',
           force3D: true,
+          clearProps: 'transform',
           scrollTrigger: {
             trigger: container,
             start: startOffset,
@@ -1202,11 +1204,18 @@ document.addEventListener('DOMContentLoaded', () => {
       scrollTimeout = setTimeout(checkBoundaryLoop, 200);
     }, { passive: true });
 
+    let scrollTicking = false;
     track.addEventListener('scroll', () => {
-      const closest = getClosestIndex();
-      const realIdx = ((closest % totalCount) + totalCount) % totalCount;
-      if (onActiveChange) {
-        onActiveChange(realIdx);
+      if (!scrollTicking) {
+        window.requestAnimationFrame(() => {
+          const closest = getClosestIndex();
+          const realIdx = ((closest % totalCount) + totalCount) % totalCount;
+          if (onActiveChange) {
+            onActiveChange(realIdx);
+          }
+          scrollTicking = false;
+        });
+        scrollTicking = true;
       }
       if (!isUserTouching) {
         clearTimeout(scrollTimeout);
@@ -1937,7 +1946,17 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function initTestimonialsSlider() {
-    // Replaced by self-contained CSS orbital Void carousel
+    // Pause orbital CSS animations when Testimonials section is offscreen
+    const voidSection = document.getElementById('testimonials');
+    const cardList = document.getElementById('card-list');
+    if (voidSection && cardList && 'IntersectionObserver' in window) {
+      const orbitObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          cardList.classList.toggle('orbit-paused', !entry.isIntersecting);
+        });
+      }, { rootMargin: '120px' });
+      orbitObserver.observe(voidSection);
+    }
   }
 
   // 12. Render FAQ Accordion (Desktop) + Horizontal Carousel (Mobile)
@@ -2153,16 +2172,34 @@ document.addEventListener('DOMContentLoaded', () => {
   let currentLightboxList = [];
   let shuffledAllMedia = [];
 
+  function getOptimizedGalleryThumb(url) {
+    if (!url || typeof url !== 'string') return url;
+    // Downscale Unsplash card/tile thumbnails; keep full-res URL for lightbox
+    if (url.includes('images.unsplash.com')) {
+      return url
+        .replace(/([?&])w=\d+/g, '$1w=600')
+        .replace(/([?&])q=\d+/g, '$1q=75');
+    }
+    return url;
+  }
+
+  function markLoadedGalleryMedia(container) {
+    if (!container) return;
+    container.querySelectorAll('img').forEach(img => {
+      if (img.complete) {
+        img.classList.add('is-loaded');
+        if (img.parentElement) img.parentElement.classList.add('media-loaded');
+      }
+    });
+  }
+
   function getMediaThumbnailHTML(item, className = 'gallery-card-img') {
     const thumbSrc = item.thumbnail || item.image;
     if (thumbSrc && typeof thumbSrc === 'string' && thumbSrc.trim() !== '') {
-      return `<img class="${className} skeleton-img-fade" src="${thumbSrc}" alt="${item.title}" loading="lazy" onload="this.classList.add('is-loaded'); if(this.parentElement) this.parentElement.classList.add('media-loaded');" onerror="this.classList.add('is-loaded');" />`;
+      const optimizedSrc = getOptimizedGalleryThumb(thumbSrc);
+      return `<img class="${className} skeleton-img-fade" src="${optimizedSrc}" alt="${item.title}" loading="lazy" decoding="async" onload="this.classList.add('is-loaded'); if(this.parentElement) this.parentElement.classList.add('media-loaded');" onerror="this.classList.add('is-loaded'); if(this.parentElement) this.parentElement.classList.add('media-loaded');" />`;
     }
-    if (item.type === 'video' && item.videoUrl) {
-      // Fallback: If thumbnail is empty, use video frame as thumbnail
-      return `<video class="${className} skeleton-img-fade" src="${item.videoUrl}#t=0.5" preload="metadata" muted playsinline style="width: 100%; height: 100%; object-fit: cover; pointer-events: none;" onloadeddata="this.classList.add('is-loaded'); if(this.parentElement) this.parentElement.classList.add('media-loaded');"></video>`;
-    }
-    return `<div class="${className}" style="background: #e2e8f0; width: 100%; height: 100%;"></div>`;
+    return `<div class="${className}" style="background: #1e293b; width: 100%; height: 100%;"></div>`;
   }
 
   function renderGallery() {
@@ -2188,7 +2225,6 @@ document.addEventListener('DOMContentLoaded', () => {
           filterBar.scrollTo({ left: Math.max(0, pillOffset), behavior: 'smooth' });
         }
         renderPreviewItems();
-        resetMobileAutoScroll();
       });
     });
 
@@ -2356,6 +2392,7 @@ document.addEventListener('DOMContentLoaded', () => {
         return createCardHTML(item, globalIdx);
       }).join('');
 
+      markLoadedGalleryMedia(previewGrid);
       previewGrid.scrollLeft = 0;
 
       // Add click listeners to open Lightbox
@@ -2433,6 +2470,8 @@ document.addEventListener('DOMContentLoaded', () => {
           });
         });
 
+        markLoadedGalleryMedia(modalGrid);
+
         // Update Pagination Controls
         if (paginationWrap && pageNumbersEl) {
           if (totalPages <= 1) {
@@ -2500,13 +2539,18 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
+    let isVaultLocked = false;
+
     function openVaultView(fromHash = false) {
       if (document.documentElement.classList.contains('init-vault-open')) {
         document.documentElement.classList.remove('init-vault-open');
       }
       renderModalItems(false);
       modal.classList.add('open');
-      document.body.style.overflow = 'hidden';
+      if (!isVaultLocked) {
+        ModalManager.lockScroll();
+        isVaultLocked = true;
+      }
 
       if (!fromHash && window.location.hash !== '#gallery-vault') {
         history.pushState({ modal: 'full-gallery-modal' }, '', '#gallery-vault');
@@ -2518,7 +2562,10 @@ document.addEventListener('DOMContentLoaded', () => {
       isTransitioning = true;
 
       modal.classList.remove('open');
-      document.body.style.overflow = '';
+      if (isVaultLocked) {
+        ModalManager.unlockScroll();
+        isVaultLocked = false;
+      }
       if (document.documentElement.classList.contains('init-vault-open')) {
         document.documentElement.classList.remove('init-vault-open');
       }
@@ -2863,6 +2910,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     updateSectionCache();
     window.addEventListener('resize', updateSectionCache, { passive: true });
+    window.addEventListener('load', updateSectionCache, { once: true });
 
     let activeSectionId = 'hero';
     let ticking = false;
@@ -3035,6 +3083,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (heroSection && 'IntersectionObserver' in window) {
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
+          heroSection.classList.toggle('animations-paused', !entry.isIntersecting);
           if (!entry.isIntersecting) {
             tab.classList.add('is-visible');
           } else {

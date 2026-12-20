@@ -1,0 +1,3419 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rohan Kulkarni — Developer, QA Engineer &amp; Tech Enthusiast</title>
+  <meta name="description" content="Personal portfolio of Rohan Kulkarni — full-stack software developer, QA automation engineer, and systems enthusiast building and stress-testing reliable web software.">
+  <meta name="theme-color" content="#F6F5F1">
+
+  <!-- Editorial & engineering typography with clean system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS
+       Warm paper light theme by default + grounded charcoal dark theme.
+       Edit --accent to personalize the entire site in one place.
+       ===================================================================== */
+    :root {
+      --bg: #F6F5F1;
+      --bg-subtle: #EFEDE7;
+      --surface: #FDFCF9;
+      --ink: #171715;
+      --ink-secondary: #4B4B46;
+      --ink-muted: #6C6B64;
+      --border: #DDD9CF;
+      --border-strong: #C6C1B4;
+      --accent: #1B5E4A;
+      --accent-soft: rgba(27, 94, 74, 0.09);
+      --accent-ink: #FFFFFF;
+      --warn: #9A5B13;
+      --warn-soft: rgba(154, 91, 19, 0.1);
+      --danger: #9E2A2B;
+      --danger-soft: rgba(158, 42, 43, 0.09);
+
+      --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: "Newsreader", Georgia, Cambria, "Times New Roman", serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --container: 1120px;
+      --gutter: clamp(1.25rem, 4vw, 2.5rem);
+      --nav-h: 64px;
+      --radius: 6px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #121210;
+      --bg-subtle: #181815;
+      --surface: #1C1C19;
+      --ink: #ECEAE3;
+      --ink-secondary: #B8B5AC;
+      --ink-muted: #8E8B82;
+      --border: #2C2B26;
+      --border-strong: #403E37;
+      --accent: #5BB894;
+      --accent-soft: rgba(91, 184, 148, 0.12);
+      --accent-ink: #0F1412;
+      --warn: #D99B4E;
+      --warn-soft: rgba(217, 155, 78, 0.14);
+      --danger: #E07072;
+      --danger-soft: rgba(224, 112, 114, 0.13);
+    }
+
+    /* =====================================================================
+       RESET & BASE
+       ===================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--nav-h) + 24px);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--ink);
+      background-color: var(--bg);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+
+    ::selection {
+      background-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 16px;
+      z-index: 999;
+      padding: 10px 14px;
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 0.875rem;
+      border-radius: var(--radius);
+      transition: top 0.15s ease;
+    }
+    .skip-link:focus {
+      top: 12px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* =====================================================================
+       SECTION HEADERS & SHARED PRIMITIVES
+       ===================================================================== */
+    .section {
+      padding-block: clamp(4rem, 8vw, 6.5rem);
+      border-top: 1px solid var(--border);
+    }
+
+    .section-header {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+      margin-bottom: clamp(2rem, 4.5vw, 3.25rem);
+    }
+
+    @media (min-width: 760px) {
+      .section-header {
+        grid-template-columns: 220px 1fr;
+        gap: 2rem;
+        align-items: start;
+      }
+    }
+
+    .section-index {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      padding-top: 0.45rem;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: clamp(1.7rem, 3.2vw, 2.35rem);
+      font-weight: 500;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+    }
+
+    .section-lead {
+      margin: 0.75rem 0 0;
+      max-width: 60ch;
+      color: var(--ink-secondary);
+      font-size: 1rem;
+    }
+
+    /* Buttons & links */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.1rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      line-height: 1;
+      border-radius: var(--radius);
+      border: 1px solid transparent;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+    .btn-primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+    .btn-outline:hover {
+      border-color: var(--ink);
+      background: var(--bg-subtle);
+    }
+
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--ink);
+      border-bottom: 1px solid var(--border-strong);
+      padding-bottom: 2px;
+      transition: border-color 0.18s ease, color 0.18s ease;
+    }
+    .text-link:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.22rem 0.55rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-secondary);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* =====================================================================
+       NAVIGATION
+       ===================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--nav-h);
+      background: rgba(246, 245, 241, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    html[data-theme="dark"] .site-header {
+      background: rgba(18, 18, 16, 0.9);
+    }
+
+    .nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 26px;
+      height: 26px;
+      display: grid;
+      place-items: center;
+      border-radius: 4px;
+      background: var(--ink);
+      color: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+      position: relative;
+      padding-block: 4px;
+      transition: color 0.16s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 1.5px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.2s var(--ease);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--ink);
+    }
+
+    .nav-links a.active::after {
+      transform: scaleX(1);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
+      transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+    }
+    .icon-btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+      background: var(--bg-subtle);
+    }
+
+    .nav-resume-btn {
+      display: none;
+      padding: 0.45rem 0.8rem;
+      font-size: 0.8125rem;
+    }
+
+    .menu-toggle {
+      display: grid;
+    }
+
+    @media (min-width: 860px) {
+      .nav-links { display: flex; }
+      .nav-resume-btn { display: inline-flex; }
+      .menu-toggle { display: none; }
+    }
+
+    /* Mobile drawer */
+    .mobile-menu {
+      position: fixed;
+      inset: var(--nav-h) 0 0 0;
+      z-index: 99;
+      background: var(--bg);
+      padding: 1.5rem var(--gutter) 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-8px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .mobile-menu.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: none;
+    }
+
+    .mobile-menu nav {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mobile-menu nav a {
+      padding: 1rem 0;
+      font-size: 1.25rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .mobile-menu nav a span {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+
+    /* =====================================================================
+       HERO
+       ===================================================================== */
+    .hero {
+      padding-block: clamp(3rem, 7vw, 5.5rem) clamp(3.5rem, 7vw, 5rem);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.75rem;
+      align-items: end;
+    }
+
+    @media (min-width: 900px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.82fr);
+        gap: 3.5rem;
+      }
+    }
+
+    .availability {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-secondary);
+      margin-bottom: 1.5rem;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: clamp(2.3rem, 5.2vw, 3.85rem);
+      font-weight: 500;
+      line-height: 1.07;
+      letter-spacing: -0.032em;
+    }
+
+    .hero-title em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--accent);
+      letter-spacing: -0.015em;
+    }
+
+    .hero-summary {
+      margin: 1.5rem 0 0;
+      max-width: 56ch;
+      font-size: clamp(1rem, 1.2vw, 1.08rem);
+      line-height: 1.65;
+      color: var(--ink-secondary);
+    }
+
+    .hero-cta {
+      margin-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem 1.25rem;
+    }
+
+    /* Profile dossier panel on the right */
+    .dossier {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+    }
+
+    .dossier-top {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      padding-bottom: 1.1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Replace the SVG inside with <img src="photo.jpg" alt="Rohan Kulkarni"> when ready */
+    .portrait-slot {
+      width: 56px;
+      height: 56px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .portrait-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .dossier-name {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .dossier-role {
+      margin: 0.15rem 0 0;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .dossier-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .dossier-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      padding-block: 0.62rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.84rem;
+    }
+
+    .dossier-list li:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .dossier-key {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    .dossier-val {
+      text-align: right;
+      color: var(--ink);
+      font-weight: 400;
+    }
+
+    /* Quick metrics ledger strip beneath hero */
+    .facts-strip {
+      margin-top: clamp(2.5rem, 5vw, 3.75rem);
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem 2rem;
+    }
+
+    @media (min-width: 720px) {
+      .facts-strip {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .fact-value {
+      font-size: 1.35rem;
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+    }
+
+    .fact-label {
+      margin-top: 0.25rem;
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+    }
+
+    /* =====================================================================
+       SELECTED WORK
+       ===================================================================== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1.25rem;
+      margin-bottom: 1.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .filter-tab {
+      position: relative;
+      padding: 0.65rem 0;
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+      transition: color 0.16s ease;
+    }
+
+    .filter-tab:hover {
+      color: var(--ink);
+    }
+
+    .filter-tab[aria-pressed="true"] {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .filter-tab[aria-pressed="true"]::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: var(--accent);
+    }
+
+    .filter-count {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+      margin-left: 0.3rem;
+    }
+
+    .project-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      padding-block: 2rem;
+      border-bottom: 1px solid var(--border);
+      transition: opacity 0.25s ease;
+    }
+
+    .project-row[hidden] {
+      display: none;
+    }
+
+    @media (min-width: 820px) {
+      .project-row {
+        grid-template-columns: 280px 1fr;
+        gap: 2.5rem;
+        align-items: start;
+      }
+    }
+
+    /* Flat minimalist schematic preview plate (zero stock photo clutter) */
+    .project-plate {
+      aspect-ratio: 16 / 10;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+
+    .project-row:hover .project-plate {
+      border-color: var(--border-strong);
+    }
+
+    .plate-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.45rem;
+    }
+
+    .plate-dots {
+      display: inline-flex;
+      gap: 4px;
+    }
+    .plate-dots i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--border-strong);
+      display: block;
+    }
+
+    .plate-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.42rem;
+      padding-top: 0.6rem;
+    }
+
+    .plate-line {
+      height: 6px;
+      border-radius: 2px;
+      background: var(--bg-subtle);
+      position: relative;
+      overflow: hidden;
+    }
+    .plate-line > span {
+      position: absolute;
+      inset: 0 auto 0 0;
+      background: var(--border-strong);
+      border-radius: 2px;
+    }
+    .plate-line > span.is-accent {
+      background: var(--accent);
+    }
+
+    .plate-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.4rem;
+      margin-top: 0.2rem;
+    }
+
+    .plate-cell {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 3px;
+      padding: 0.35rem 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      color: var(--ink-secondary);
+      line-height: 1.25;
+    }
+    .plate-cell strong {
+      display: block;
+      color: var(--ink);
+      font-weight: 500;
+      font-size: 0.72rem;
+    }
+
+    .plate-chart {
+      display: flex;
+      align-items: flex-end;
+      gap: 5px;
+      height: 54px;
+      padding-top: 6px;
+    }
+    .plate-chart i {
+      flex: 1;
+      background: var(--border-strong);
+      border-radius: 2px 2px 0 0;
+      display: block;
+    }
+    .plate-chart i.hi {
+      background: var(--accent);
+    }
+
+    .plate-mono-log {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+    }
+    .plate-mono-log .ok { color: var(--accent); }
+    .plate-mono-log .wn { color: var(--warn); }
+
+    .project-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      margin-bottom: 0.55rem;
+    }
+
+    .project-title {
+      margin: 0;
+      font-size: clamp(1.22rem, 2vw, 1.45rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .project-title button {
+      text-align: left;
+      transition: color 0.16s ease;
+    }
+    .project-title button:hover {
+      color: var(--accent);
+    }
+
+    .project-desc {
+      margin: 0.6rem 0 0;
+      max-width: 62ch;
+      color: var(--ink-secondary);
+      font-size: 0.96rem;
+    }
+
+    .project-outcome {
+      margin: 0.85rem 0 0;
+      padding-left: 0.85rem;
+      border-left: 2px solid var(--accent);
+      font-size: 0.875rem;
+      color: var(--ink);
+    }
+
+    .project-footer {
+      margin-top: 1.15rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem 1.25rem;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .project-links {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    /* =====================================================================
+       QA & TESTING DISCIPLINE
+       ===================================================================== */
+    .qa-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    @media (min-width: 900px) {
+      .qa-grid {
+        grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+        gap: 3.5rem;
+        align-items: start;
+      }
+    }
+
+    .qa-principles {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .qa-principles li {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 0.75rem;
+      padding-block: 0.95rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .qa-principles li:first-child {
+      padding-top: 0;
+    }
+    .qa-principles li:last-child {
+      border-bottom: 0;
+    }
+
+    .qa-num {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      padding-top: 0.18rem;
+    }
+
+    .qa-principles h3 {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 500;
+    }
+
+    .qa-principles p {
+      margin: 0.28rem 0 0;
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+    }
+
+    .coverage-matrix {
+      margin-top: 1.75rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .coverage-heading {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin: 0 0 0.9rem;
+    }
+
+    .layer-row {
+      display: grid;
+      grid-template-columns: 128px 1fr 78px;
+      align-items: center;
+      gap: 0.75rem;
+      padding-block: 0.42rem;
+      font-size: 0.82rem;
+    }
+
+    .layer-track {
+      height: 8px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .layer-fill {
+      display: block;
+      height: 100%;
+      background: var(--accent);
+    }
+    .layer-fill.alt {
+      background: var(--ink-secondary);
+    }
+
+    .layer-meta {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+
+    /* Interactive CI Test Run Inspector */
+    .inspector {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .inspector-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.85rem 1.1rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-subtle);
+    }
+
+    .inspector-title {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .inspector-tabs {
+      display: flex;
+      gap: 0.25rem;
+    }
+
+    .inspector-tab {
+      padding: 0.28rem 0.6rem;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      border: 1px solid transparent;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .inspector-tab:hover {
+      color: var(--ink);
+    }
+    .inspector-tab[aria-selected="true"] {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .suite-summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1.25rem;
+      padding: 0.75rem 1.1rem;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+    .suite-summary .pass { color: var(--accent); font-weight: 500; }
+    .suite-summary .flaky { color: var(--warn); font-weight: 500; }
+
+    .spec-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .spec-item {
+      border-bottom: 1px solid var(--border);
+    }
+    .spec-item:last-child {
+      border-bottom: 0;
+    }
+
+    .spec-trigger {
+      width: 100%;
+      padding: 0.78rem 1.1rem;
+      display: grid;
+      grid-template-columns: 54px minmax(0, 1fr) auto;
+      gap: 0.65rem;
+      align-items: center;
+      text-align: left;
+      font-size: 0.84rem;
+      transition: background-color 0.14s ease;
+    }
+    .spec-trigger:hover {
+      background: var(--bg-subtle);
+    }
+
+    .badge {
+      display: inline-flex;
+      justify-content: center;
+      padding: 0.14rem 0.42rem;
+      border-radius: 3px;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .badge-pass {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .badge-warn {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    .spec-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .spec-time {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+
+    .spec-detail {
+      display: none;
+      padding: 0 1.1rem 0.95rem 4.9rem;
+      font-size: 0.82rem;
+      color: var(--ink-secondary);
+    }
+    .spec-item.open .spec-detail {
+      display: block;
+    }
+    .spec-detail code {
+      display: block;
+      margin-top: 0.45rem;
+      padding: 0.55rem 0.7rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink);
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .inspector-note {
+      padding: 0.65rem 1.1rem;
+      border-top: 1px solid var(--border);
+      background: var(--bg-subtle);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+
+    /* =====================================================================
+       TECHNICAL STACK MATRIX
+       ===================================================================== */
+    .stack-table {
+      border-top: 1px solid var(--border);
+    }
+
+    .stack-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.55rem 2rem;
+      padding-block: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (min-width: 720px) {
+      .stack-row {
+        grid-template-columns: 220px 1fr;
+        align-items: baseline;
+      }
+    }
+
+    .stack-cat {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+    }
+
+    .stack-items {
+      font-size: 0.95rem;
+      color: var(--ink);
+      line-height: 1.8;
+    }
+
+    .stack-items .sec {
+      color: var(--ink-muted);
+    }
+
+    .stack-sep {
+      color: var(--border-strong);
+      margin-inline: 0.42rem;
+      user-select: none;
+    }
+
+    .stack-legend {
+      margin-top: 1rem;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    .stack-legend strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* =====================================================================
+       EXPERIENCE & CREDENTIALS
+       ===================================================================== */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .role-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.5rem 2rem;
+      padding-block: 1.9rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .role-row:first-child {
+      padding-top: 0;
+    }
+
+    @media (min-width: 760px) {
+      .role-row {
+        grid-template-columns: 220px 1fr;
+      }
+    }
+
+    .role-date {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      padding-top: 0.25rem;
+    }
+
+    .role-location {
+      display: block;
+      margin-top: 0.2rem;
+      font-size: 0.75rem;
+    }
+
+    .role-title {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+    }
+
+    .role-company {
+      color: var(--ink-secondary);
+      font-weight: 400;
+    }
+
+    .role-bullets {
+      margin: 0.85rem 0 0;
+      padding-left: 1.15rem;
+      color: var(--ink-secondary);
+      font-size: 0.93rem;
+      max-width: 65ch;
+    }
+    .role-bullets li {
+      margin-bottom: 0.45rem;
+    }
+    .role-bullets li:last-child {
+      margin-bottom: 0;
+    }
+
+    .credentials-grid {
+      margin-top: 2.25rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 720px) {
+      .credentials-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .cred-item {
+      padding: 1rem 1.1rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    .cred-k {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+    }
+
+    .cred-v {
+      margin-top: 0.35rem;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .cred-sub {
+      margin-top: 0.15rem;
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+    }
+
+    /* =====================================================================
+       WORKBENCH & NOTES (TECH ENTHUSIAST)
+       ===================================================================== */
+    .bench-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.75rem;
+    }
+
+    @media (min-width: 860px) {
+      .bench-grid {
+        grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+        gap: 3.5rem;
+      }
+    }
+
+    .subhead {
+      margin: 0 0 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    .lab-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--border);
+    }
+
+    .lab-list li {
+      padding-block: 0.9rem;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 0.9rem;
+      font-size: 0.9rem;
+    }
+
+    .lab-key {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      padding-top: 0.15rem;
+    }
+
+    .lab-val strong {
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .lab-val span {
+      display: block;
+      margin-top: 0.15rem;
+      font-size: 0.83rem;
+      color: var(--ink-secondary);
+    }
+
+    .notes-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--border);
+    }
+
+    .note-btn {
+      width: 100%;
+      padding-block: 1rem;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.35rem 1rem;
+      text-align: left;
+      transition: color 0.16s ease;
+    }
+    .note-btn:hover .note-title {
+      color: var(--accent);
+    }
+
+    .note-title {
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: var(--ink);
+      transition: color 0.16s ease;
+    }
+
+    .note-excerpt {
+      grid-column: 1 / -1;
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+    }
+
+    .note-meta {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      padding-top: 0.18rem;
+    }
+
+    /* =====================================================================
+       CONTACT
+       ===================================================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    @media (min-width: 860px) {
+      .contact-grid {
+        grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+        gap: 3.5rem;
+      }
+    }
+
+    .email-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+      padding: 0.9rem 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .email-addr {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      color: var(--ink);
+      margin-right: auto;
+      word-break: break-all;
+    }
+
+    .copy-btn {
+      padding: 0.35rem 0.65rem;
+      font-size: 0.75rem;
+      font-family: var(--font-mono);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      color: var(--ink);
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .copy-btn:hover {
+      border-color: var(--ink);
+      background: var(--bg-subtle);
+    }
+    .copy-btn.copied {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .social-list {
+      margin: 1.75rem 0 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--border);
+    }
+
+    .social-list a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-block: 0.75rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+      color: var(--ink);
+      transition: color 0.16s ease, padding-left 0.16s ease;
+    }
+    .social-list a:hover {
+      color: var(--accent);
+      padding-left: 4px;
+    }
+    .social-list span {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+
+    .contact-form {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: clamp(1.25rem, 3vw, 1.75rem);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 560px) {
+      .form-grid.two-col {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .field label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 0.92rem;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    .field input.invalid,
+    .field textarea.invalid {
+      border-color: var(--danger);
+    }
+
+    .field textarea {
+      min-height: 118px;
+      resize: vertical;
+    }
+
+    .field-error {
+      font-size: 0.76rem;
+      color: var(--danger);
+      min-height: 1em;
+    }
+
+    .topic-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .topic-option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .topic-option label {
+      display: inline-flex;
+      padding: 0.36rem 0.7rem;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--ink-secondary);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .topic-option input:checked + label {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .topic-option input:focus-visible + label {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .form-actions {
+      margin-top: 1.15rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .form-status {
+      margin-top: 0.9rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: 4px;
+      font-size: 0.86rem;
+      display: none;
+    }
+    .form-status.show {
+      display: block;
+    }
+    .form-status.ok {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      color: var(--ink);
+    }
+
+    /* =====================================================================
+       FOOTER
+       ===================================================================== */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding-block: 2rem 2.5rem;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+    }
+
+    .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    /* =====================================================================
+       DRAWER / MODAL DIALOGS
+       ===================================================================== */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: rgba(15, 15, 13, 0.45);
+      display: flex;
+      justify-content: flex-end;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .overlay.center {
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+    }
+
+    .drawer {
+      width: min(620px, 100%);
+      height: 100%;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      overflow-y: auto;
+      padding: clamp(1.25rem, 3.5vw, 2.25rem);
+      transform: translateX(28px);
+      transition: transform 0.26s var(--ease);
+    }
+
+    .overlay.open .drawer {
+      transform: none;
+    }
+
+    .modal-card {
+      width: min(760px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: clamp(1.25rem, 3.5vw, 2.25rem);
+      transform: translateY(14px);
+      transition: transform 0.22s var(--ease);
+    }
+
+    .overlay.open .modal-card {
+      transform: none;
+    }
+
+    .dialog-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+    }
+
+    .dialog-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    .dialog-title {
+      margin: 0.35rem 0 0;
+      font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.22;
+    }
+
+    .dialog-body h4 {
+      margin: 1.4rem 0 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    .dialog-body p {
+      margin: 0 0 0.8rem;
+      color: var(--ink-secondary);
+      font-size: 0.95rem;
+    }
+
+    .dialog-body ul {
+      margin: 0;
+      padding-left: 1.15rem;
+      color: var(--ink-secondary);
+      font-size: 0.92rem;
+    }
+    .dialog-body ul li {
+      margin-bottom: 0.38rem;
+    }
+
+    .dialog-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 0.75rem;
+      margin-block: 1.25rem;
+    }
+    .metric-box {
+      padding: 0.75rem 0.85rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+    .metric-box strong {
+      display: block;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .metric-box span {
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+
+    /* Resume modal sheet */
+    .resume-sheet h3 {
+      margin: 1.2rem 0 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.3rem;
+    }
+    .resume-entry {
+      margin-top: 0.65rem;
+      font-size: 0.88rem;
+    }
+    .resume-entry-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      font-weight: 500;
+    }
+    .resume-entry-head span {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      font-weight: 400;
+      white-space: nowrap;
+    }
+    .resume-entry p {
+      margin: 0.25rem 0 0;
+      color: var(--ink-secondary);
+      font-size: 0.84rem;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 400;
+      padding: 0.55rem 0.95rem;
+      background: var(--ink);
+      color: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      border-radius: var(--radius);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* =====================================================================
+       REDUCED MOTION & PRINT STYLESHEET
+       ===================================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      * { transition-duration: 0.01ms !important; }
+    }
+
+    @media print {
+      body { background: #fff; color: #000; font-size: 11pt; }
+      .site-header, .mobile-menu, .hero-cta, .filter-bar, .contact-form,
+      .site-footer, .toast, .icon-btn, .copy-btn, .inspector-tabs { display: none !important; }
+      .section { padding-block: 18pt; break-inside: avoid; }
+      .overlay.open { position: static; background: none; }
+      .overlay:not(.open) { display: none !important; }
+      body.printing-resume main,
+      body.printing-resume .hero { display: none !important; }
+      body.printing-resume #resumeOverlay {
+        position: static;
+        display: block;
+        opacity: 1;
+        padding: 0;
+      }
+      body.printing-resume #resumeOverlay .modal-card {
+        max-height: none;
+        border: 0;
+        padding: 0;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- =====================================================================
+       HEADER / NAVIGATION
+       ===================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="Rohan Kulkarni home">
+        <span class="brand-mark" aria-hidden="true">RK</span>
+        <span>Rohan Kulkarni</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#work">Work</a>
+        <a href="#testing">QA &amp; Testing</a>
+        <a href="#stack">Stack</a>
+        <a href="#experience">Experience</a>
+        <a href="#workbench">Workbench</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-outline nav-resume-btn" type="button" data-open-resume>
+          Resume
+        </button>
+
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Toggle theme">
+          <svg id="themeIconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" hidden>
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="themeIconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav aria-label="Mobile">
+      <a href="#work">Work <span>01</span></a>
+      <a href="#testing">QA &amp; Testing <span>02</span></a>
+      <a href="#stack">Stack <span>03</span></a>
+      <a href="#experience">Experience <span>04</span></a>
+      <a href="#workbench">Workbench <span>05</span></a>
+      <a href="#contact">Contact <span>06</span></a>
+    </nav>
+    <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+      <button class="btn btn-primary" type="button" data-open-resume style="flex:1;">View &amp; Print Resume</button>
+      <a class="btn btn-outline" href="#contact" style="flex:1;">Get in touch</a>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MAIN CONTENT
+       ===================================================================== -->
+  <main id="main">
+
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="availability">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Available for senior roles &amp; selective QA audits</span>
+            </div>
+
+            <h1 class="hero-title">
+              I build reliable software, then <em>try to break it.</em>
+            </h1>
+
+            <p class="hero-summary">
+              Full-stack developer and SDET with 5+ years shipping TypeScript and Go services, designing fast Playwright/API test suites, and keeping self-hosted Linux boxes humming after hours.
+            </p>
+
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="#work">
+                Selected work
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 5v14M19 12l-7 7-7-7"></path>
+                </svg>
+              </a>
+              <button class="text-link" type="button" data-open-resume>
+                Resume / CV (Print-ready)
+              </button>
+              <button class="text-link" type="button" id="heroCopyEmail">
+                Copy email
+              </button>
+            </div>
+          </div>
+
+          <aside class="dossier" aria-label="Profile details">
+            <div class="dossier-top">
+              <!-- Swap inner initials for: <img src="assets/portrait.jpg" alt="Rohan Kulkarni"> -->
+              <div class="portrait-slot" aria-hidden="true">RK</div>
+              <div>
+                <h2 class="dossier-name">Rohan Kulkarni</h2>
+                <p class="dossier-role">Full-Stack Engineer &amp; QA Lead</p>
+              </div>
+            </div>
+            <ul class="dossier-list">
+              <li>
+                <span class="dossier-key">Based in</span>
+                <span class="dossier-val">Bengaluru, India</span>
+              </li>
+              <li>
+                <span class="dossier-key">Local time</span>
+                <span class="dossier-val mono" id="liveClock">--:-- IST</span>
+              </li>
+              <li>
+                <span class="dossier-key">Focus</span>
+                <span class="dossier-val">Web apps, E2E &amp; API QA</span>
+              </li>
+              <li>
+                <span class="dossier-key">Primary</span>
+                <span class="dossier-val mono">TS · Go · Playwright</span>
+              </li>
+              <li>
+                <span class="dossier-key">Work style</span>
+                <span class="dossier-val">Remote / Hybrid</span>
+              </li>
+            </ul>
+          </aside>
+        </div>
+
+        <div class="facts-strip">
+          <div>
+            <div class="fact-value">5+ years</div>
+            <div class="fact-label">Production dev &amp; test automation</div>
+          </div>
+          <div>
+            <div class="fact-value">42m → 6m</div>
+            <div class="fact-label">Regression suite time cut at Northgrid</div>
+          </div>
+          <div>
+            <div class="fact-value">18 releases</div>
+            <div class="fact-label">Zero Sev-1 rollbacks across last year</div>
+          </div>
+          <div>
+            <div class="fact-value">3 open tools</div>
+            <div class="fact-label">CLI &amp; Playwright helpers on GitHub</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 / SELECTED WORK -->
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-index">01 / Selected Work</div>
+          <div>
+            <h2 class="section-title">Projects shipped &amp; systems hardened</h2>
+            <p class="section-lead">
+              A mix of product engineering, test infrastructure, and weekend builds. Click any title or case study link for architecture notes, trade-offs, and testing details.
+            </p>
+          </div>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter projects by discipline">
+          <button class="filter-tab" type="button" data-filter="all" aria-pressed="true">
+            All<span class="filter-count" id="countAll"></span>
+          </button>
+          <button class="filter-tab" type="button" data-filter="engineering" aria-pressed="false">
+            Engineering<span class="filter-count" id="countEngineering"></span>
+          </button>
+          <button class="filter-tab" type="button" data-filter="qa" aria-pressed="false">
+            QA &amp; Automation<span class="filter-count" id="countQa"></span>
+          </button>
+          <button class="filter-tab" type="button" data-filter="experiment" aria-pressed="false">
+            Experiments<span class="filter-count" id="countExperiment"></span>
+          </button>
+        </div>
+
+        <div class="project-list" id="projectList">
+          <!-- Project 1 -->
+          <article class="project-row reveal" data-category="qa">
+            <div class="project-plate" aria-hidden="true">
+              <div class="plate-bar">
+                <span class="plate-dots"><i></i><i></i><i></i></span>
+                <span>flakewatch / run #482</span>
+              </div>
+              <div class="plate-body">
+                <div class="plate-line"><span class="is-accent" style="width:92%;"></span></div>
+                <div class="plate-line"><span style="width:68%;"></span></div>
+                <div class="plate-grid">
+                  <div class="plate-cell"><strong>6m 18s</strong>p95 run</div>
+                  <div class="plate-cell"><strong>0.3%</strong>flake rate</div>
+                  <div class="plate-cell"><strong>8×</strong>shards</div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="project-meta">
+                <span>01</span>
+                <span>QA Infrastructure</span>
+                <span>2025</span>
+                <span>Lead Author</span>
+              </div>
+              <h3 class="project-title">
+                <button type="button" data-project="flakewatch">Flakewatch — Sharded Playwright &amp; Flake Triage Harness</button>
+              </h3>
+              <p class="project-desc">
+                Built an internal runner and lightweight SQLite dashboard that shards Playwright specs by historical duration, auto-quarantines flaky tests with owner tags, and links every failure to trace artifacts and API logs.
+              </p>
+              <p class="project-outcome">
+                Cut CI regression feedback from 42 minutes to 6m 18s and removed 11 hours/week of manual reruns across three product squads.
+              </p>
+              <div class="project-footer">
+                <div class="tag-row">
+                  <span class="tag">TypeScript</span>
+                  <span class="tag">Playwright</span>
+                  <span class="tag">GitHub Actions</span>
+                  <span class="tag">SQLite</span>
+                </div>
+                <div class="project-links">
+                  <button class="text-link" type="button" data-project="flakewatch">Read case study →</button>
+                  <a class="text-link" href="#contact" aria-label="Request Flakewatch source walkthrough">Repo (private)</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-row reveal" data-category="engineering">
+            <div class="project-plate" aria-hidden="true">
+              <div class="plate-bar">
+                <span class="plate-dots"><i></i><i></i><i></i></span>
+                <span>ledgerline / payouts</span>
+              </div>
+              <div class="plate-body">
+                <div class="plate-chart">
+                  <i style="height:38%"></i>
+                  <i style="height:56%"></i>
+                  <i style="height:49%"></i>
+                  <i style="height:74%"></i>
+                  <i style="height:66%"></i>
+                  <i class="hi" style="height:88%"></i>
+                  <i class="hi" style="height:95%"></i>
+                </div>
+                <div class="plate-line"><span class="is-accent" style="width:100%;"></span></div>
+              </div>
+            </div>
+            <div>
+              <div class="project-meta">
+                <span>02</span>
+                <span>Full-Stack Product</span>
+                <span>2024</span>
+                <span>Core Engineer</span>
+              </div>
+              <h3 class="project-title">
+                <button type="button" data-project="ledgerline">Ledgerline — Reconciliation Console for Marketplace Payouts</button>
+              </h3>
+              <p class="project-desc">
+                End-to-end web console and Go webhook processor handling settlement matching, dispute queues, and audit exports for mid-market sellers with idempotent replay controls.
+              </p>
+              <p class="project-outcome">
+                Processed 1.4M+ ledger events over 12 months with zero double-payout incidents; finance close time dropped from 2 days to under 3 hours.
+              </p>
+              <div class="project-footer">
+                <div class="tag-row">
+                  <span class="tag">Go</span>
+                  <span class="tag">React</span>
+                  <span class="tag">PostgreSQL</span>
+                  <span class="tag">k6</span>
+                </div>
+                <div class="project-links">
+                  <button class="text-link" type="button" data-project="ledgerline">Read case study →</button>
+                  <a class="text-link" href="https://github.com" target="_blank" rel="noopener noreferrer">Architecture ↗</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-row reveal" data-category="qa">
+            <div class="project-plate" aria-hidden="true">
+              <div class="plate-bar">
+                <span class="plate-dots"><i></i><i></i><i></i></span>
+                <span>pactcheck diff</span>
+              </div>
+              <div class="plate-body plate-mono-log">
+                <div><span class="ok">PASS</span> GET /v2/orders/{id} (200)</div>
+                <div><span class="ok">PASS</span> POST /v2/refunds schema</div>
+                <div><span class="wn">DIFF</span> field `tax_breakup` nullable</div>
+                <div>&gt; blocked merge on breaking drift</div>
+              </div>
+            </div>
+            <div>
+              <div class="project-meta">
+                <span>03</span>
+                <span>Open Source CLI</span>
+                <span>2024</span>
+                <span>Creator</span>
+              </div>
+              <h3 class="project-title">
+                <button type="button" data-project="pactcheck">Pactcheck — OpenAPI Contract &amp; Drift Verifier</button>
+              </h3>
+              <p class="project-desc">
+                A zero-config CLI tool that replays recorded traffic and live staging responses against OpenAPI 3.1 schemas, catching silent nullability changes and undocumented status codes before frontend deploys.
+              </p>
+              <p class="project-outcome">
+                Adopted across 6 internal microservices and 400+ stars on GitHub; flags breaking response changes on pull requests in under 4 seconds.
+              </p>
+              <div class="project-footer">
+                <div class="tag-row">
+                  <span class="tag">Go</span>
+                  <span class="tag">OpenAPI 3.1</span>
+                  <span class="tag">Docker</span>
+                  <span class="tag">CLI</span>
+                </div>
+                <div class="project-links">
+                  <button class="text-link" type="button" data-project="pactcheck">Read case study →</button>
+                  <a class="text-link" href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4 -->
+          <article class="project-row reveal" data-category="experiment">
+            <div class="project-plate" aria-hidden="true">
+              <div class="plate-bar">
+                <span class="plate-dots"><i></i><i></i><i></i></span>
+                <span>pulsebox / node-02</span>
+              </div>
+              <div class="plate-body">
+                <div class="plate-grid">
+                  <div class="plate-cell"><strong>41°C</strong>CPU idle</div>
+                  <div class="plate-cell"><strong>99.96%</strong>uptime</div>
+                  <div class="plate-cell"><strong>14W</strong>wall draw</div>
+                </div>
+                <div class="plate-line"><span class="is-accent" style="width:74%;"></span></div>
+                <div class="plate-line"><span style="width:45%;"></span></div>
+              </div>
+            </div>
+            <div>
+              <div class="project-meta">
+                <span>04</span>
+                <span>Systems Experiment</span>
+                <span>2025</span>
+                <span>Weekend Build</span>
+              </div>
+              <h3 class="project-title">
+                <button type="button" data-project="pulsebox">Pulsebox — Low-Power Home Server Uptime &amp; ISP Monitor</button>
+              </h3>
+              <p class="project-desc">
+                Self-hosted observability agent running on a Raspberry Pi 5 that tracks ISP packet loss, DNS latency, UPS battery state, and container health with local-first alerts over Telegram and RSS.
+              </p>
+              <p class="project-outcome">
+                Single 9 MB static binary using 28 MB RAM; caught two recurring ISP routing drops with timestamped MTR reports that got resolved by support.
+              </p>
+              <div class="project-footer">
+                <div class="tag-row">
+                  <span class="tag">Rust</span>
+                  <span class="tag">Linux</span>
+                  <span class="tag">Prometheus</span>
+                  <span class="tag">Raspberry Pi</span>
+                </div>
+                <div class="project-links">
+                  <button class="text-link" type="button" data-project="pulsebox">Read case study →</button>
+                  <a class="text-link" href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / QA & TESTING -->
+    <section class="section" id="testing">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-index">02 / QA &amp; Testing</div>
+          <div>
+            <h2 class="section-title">How I think about quality &amp; breaking things</h2>
+            <p class="section-lead">
+              Testing isn't a sign-off gate at the end of the sprint. Most of my value comes from catching faulty assumptions during design reviews and keeping automated checks trustworthy enough that engineers never mute them.
+            </p>
+          </div>
+        </div>
+
+        <div class="qa-grid">
+          <div class="reveal">
+            <ul class="qa-principles">
+              <li>
+                <span class="qa-num">01</span>
+                <div>
+                  <h3>Test contracts early, UI flows selectively</h3>
+                  <p>Heavy E2E suites become slow and brittle. I verify schemas, error shapes, and edge-case state transitions at the API layer, reserving browser tests for money-making journeys.</p>
+                </div>
+              </li>
+              <li>
+                <span class="qa-num">02</span>
+                <div>
+                  <h3>Treat flaky tests as signal, not noise</h3>
+                  <p>A test that fails 1 in 20 runs usually exposes a real race condition, stale cache, or missing loading lock. I quarantine with an owner and fix the root cause instead of bumping retries.</p>
+                </div>
+              </li>
+              <li>
+                <span class="qa-num">03</span>
+                <div>
+                  <h3>Build observability into the test harness</h3>
+                  <p>When CI goes red, engineers should see the failing assertion, network trace, request ID, and screenshot in one click—not dig through 4,000 lines of raw logs.</p>
+                </div>
+              </li>
+              <li>
+                <span class="qa-num">04</span>
+                <div>
+                  <h3>Exploratory testing stays irreplaceable</h3>
+                  <p>Automation confirms what you already thought of. Time-boxed exploratory sessions catch keyboard traps, weird mobile viewports, double-submit bugs, and confusing empty states.</p>
+                </div>
+              </li>
+            </ul>
+
+            <div class="coverage-matrix">
+              <p class="coverage-heading">Typical suite budget (time vs. confidence)</p>
+              <div class="layer-row">
+                <span>Unit &amp; Logic</span>
+                <div class="layer-track"><span class="layer-fill" style="width: 82%;"></span></div>
+                <span class="layer-meta">~50% · &lt;45s</span>
+              </div>
+              <div class="layer-row">
+                <span>API &amp; Contract</span>
+                <div class="layer-track"><span class="layer-fill" style="width: 64%;"></span></div>
+                <span class="layer-meta">~30% · ~2m</span>
+              </div>
+              <div class="layer-row">
+                <span>Browser E2E</span>
+                <div class="layer-track"><span class="layer-fill alt" style="width: 34%;"></span></div>
+                <span class="layer-meta">~15% · ~4m</span>
+              </div>
+              <div class="layer-row">
+                <span>Load &amp; A11y</span>
+                <div class="layer-track"><span class="layer-fill alt" style="width: 18%;"></span></div>
+                <span class="layer-meta">~5% · nightly</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive CI Suite Ledger -->
+          <div class="inspector reveal" aria-label="Sample automated test suite inspector">
+            <div class="inspector-head">
+              <div class="inspector-title">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>ci / nightly-sample</span>
+              </div>
+              <div class="inspector-tabs" role="tablist" aria-label="Test suite category">
+                <button class="inspector-tab" role="tab" type="button" data-suite="e2e" aria-selected="true">E2E</button>
+                <button class="inspector-tab" role="tab" type="button" data-suite="api" aria-selected="false">API</button>
+                <button class="inspector-tab" role="tab" type="button" data-suite="load" aria-selected="false">Load</button>
+              </div>
+            </div>
+            <div class="suite-summary" id="suiteSummary"></div>
+            <ul class="spec-list" id="specList"></ul>
+            <div class="inspector-note">
+              Click any row to inspect the assertion and root-cause note. Representative sample modeled after real production suites.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / TECH STACK -->
+    <section class="section" id="stack">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-index">03 / Tech Stack</div>
+          <div>
+            <h2 class="section-title">Tools I reach for daily</h2>
+            <p class="section-lead">
+              No inflated skill percentage bars. Below is what I use comfortably in production versus what I pick up when the problem calls for it.
+            </p>
+          </div>
+        </div>
+
+        <div class="stack-table reveal">
+          <div class="stack-row">
+            <div class="stack-cat">Languages</div>
+            <div class="stack-items">
+              TypeScript<span class="stack-sep">/</span>JavaScript<span class="stack-sep">/</span>Go<span class="stack-sep">/</span>Python<span class="stack-sep">/</span>SQL<span class="stack-sep">/</span><span class="sec">Rust (experiments)</span><span class="stack-sep">/</span><span class="sec">Bash</span>
+            </div>
+          </div>
+          <div class="stack-row">
+            <div class="stack-cat">Frontend</div>
+            <div class="stack-items">
+              React<span class="stack-sep">/</span>Next.js<span class="stack-sep">/</span>Semantic HTML &amp; CSS<span class="stack-sep">/</span>Tailwind CSS<span class="stack-sep">/</span><span class="sec">Accessibility (WCAG 2.2)</span><span class="stack-sep">/</span><span class="sec">Web Perf &amp; Core Web Vitals</span>
+            </div>
+          </div>
+          <div class="stack-row">
+            <div class="stack-cat">Backend &amp; Data</div>
+            <div class="stack-items">
+              Node.js<span class="stack-sep">/</span>REST &amp; Webhooks<span class="stack-sep">/</span>PostgreSQL<span class="stack-sep">/</span>Redis<span class="stack-sep">/</span>SQLite<span class="stack-sep">/</span><span class="sec">gRPC</span><span class="stack-sep">/</span><span class="sec">GraphQL</span>
+            </div>
+          </div>
+          <div class="stack-row">
+            <div class="stack-cat">QA &amp; Automation</div>
+            <div class="stack-items">
+              Playwright<span class="stack-sep">/</span>Vitest &amp; Jest<span class="stack-sep">/</span>Postman / Bruno<span class="stack-sep">/</span>k6<span class="stack-sep">/</span>axe-core<span class="stack-sep">/</span><span class="sec">Cypress</span><span class="stack-sep">/</span><span class="sec">Appium</span><span class="stack-sep">/</span><span class="sec">OpenAPI fuzzing</span>
+            </div>
+          </div>
+          <div class="stack-row">
+            <div class="stack-cat">Infra &amp; DevOps</div>
+            <div class="stack-items">
+              Linux<span class="stack-sep">/</span>Docker<span class="stack-sep">/</span>GitHub Actions<span class="stack-sep">/</span>Nginx<span class="stack-sep">/</span><span class="sec">AWS (EC2, S3, RDS)</span><span class="stack-sep">/</span><span class="sec">Terraform</span><span class="stack-sep">/</span><span class="sec">Prometheus &amp; Grafana</span>
+            </div>
+          </div>
+          <div class="stack-row">
+            <div class="stack-cat">Tinkering &amp; Daily</div>
+            <div class="stack-items">
+              Neovim &amp; VS Code<span class="stack-sep">/</span>Proxmox<span class="stack-sep">/</span>Raspberry Pi<span class="stack-sep">/</span>WireGuard<span class="stack-sep">/</span><span class="sec">Ollama local models</span><span class="stack-sep">/</span><span class="sec">QMK keyboards</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stack-legend">
+          <span><strong>Standard text:</strong> Daily production use</span>
+          <span>Muted text: Working knowledge / weekend tinkering</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / EXPERIENCE -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-index">04 / Experience</div>
+          <div>
+            <h2 class="section-title">Where I've worked</h2>
+            <p class="section-lead">
+              A track record across both shipping product features and owning release quality for teams of 6 to 35 engineers.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline reveal">
+          <article class="role-row">
+            <div class="role-date">
+              2023 — Present
+              <span class="role-location">Bengaluru · Remote</span>
+            </div>
+            <div>
+              <h3 class="role-title">Senior Software &amp; QA Engineer <span class="role-company">· Northgrid Financial</span></h3>
+              <ul class="role-bullets">
+                <li>Built the seller reconciliation dashboard (React, Go, PostgreSQL) and led exploratory + automated testing prior to GA launch across 1,200+ merchant accounts.</li>
+                <li>Designed <strong>Flakewatch</strong>, a sharded Playwright harness that dropped full CI regression time from 42 minutes to 6m 18s and pushed weekly flake rates below 0.4%.</li>
+                <li>Partnered with SRE on k6 load scripts that surfaced a connection-pool bottleneck at 1,800 RPS before peak festival traffic hit production.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="role-row">
+            <div class="role-date">
+              2021 — 2023
+              <span class="role-location">Pune · Hybrid</span>
+            </div>
+            <div>
+              <h3 class="role-title">SDET / Full-Stack Developer <span class="role-company">· Clearway Logistics</span></h3>
+              <ul class="role-bullets">
+                <li>Replaced brittle manual release checklists with automated API contract tests and smoke checks wired into every pull request via GitHub Actions.</li>
+                <li>Implemented shipment tracking webhooks and retry queues in Node.js and Redis, cutting silent delivery-status sync gaps by 84%.</li>
+                <li>Mentored 3 manual QA analysts on Git workflows, browser DevTools debugging, and writing maintainable Playwright specs.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="role-row">
+            <div class="role-date">
+              2020 — 2021
+              <span class="role-location">Pune · On-site</span>
+            </div>
+            <div>
+              <h3 class="role-title">Junior Software Engineer <span class="role-company">· Verity Systems</span></h3>
+              <ul class="role-bullets">
+                <li>Shipped accessible internal admin tables, form validation logic, and PDF report generators for healthcare scheduling software.</li>
+                <li>Wrote unit and integration suites for billing edge cases (partial refunds, leap-year cycles, timezone DST shifts).</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <div class="credentials-grid reveal">
+          <div class="cred-item">
+            <div class="cred-k">Education</div>
+            <div class="cred-v">B.E. Computer Engineering</div>
+            <div class="cred-sub">Savitribai Phule Pune University · 2016–2020</div>
+          </div>
+          <div class="cred-item">
+            <div class="cred-k">Certification</div>
+            <div class="cred-v">ISTQB Foundation Level (CTFL)</div>
+            <div class="cred-sub">Software Testing Fundamentals · 2022</div>
+          </div>
+          <div class="cred-item">
+            <div class="cred-k">Certification</div>
+            <div class="cred-v">AWS Cloud Practitioner</div>
+            <div class="cred-sub">Core infra, IAM, networking &amp; billing · 2024</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 / WORKBENCH & NOTES -->
+    <section class="section" id="workbench">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-index">05 / Workbench</div>
+          <div>
+            <h2 class="section-title">Tinkering, homelab &amp; field notes</h2>
+            <p class="section-lead">
+              Outside day-job sprints, I like understanding how the stack behaves below the framework layer—networking, local tools, and writing down what broke so I don't repeat it.
+            </p>
+          </div>
+        </div>
+
+        <div class="bench-grid">
+          <div class="reveal">
+            <h3 class="subhead">Current setup &amp; lab</h3>
+            <ul class="lab-list">
+              <li>
+                <span class="lab-key">Homelab</span>
+                <div class="lab-val">
+                  <strong>Mini PC (Proxmox) + Pi 5</strong>
+                  <span>Runs AdGuard, Gitea, Miniflux RSS, Uptime Kuma, and automated nightly restic backups to off-site S3.</span>
+                </div>
+              </li>
+              <li>
+                <span class="lab-key">Exploring</span>
+                <div class="lab-val">
+                  <strong>Local LLM eval harnesses</strong>
+                  <span>Testing whether small quantized models can reliably triage duplicate bug reports from sanitized CI traces.</span>
+                </div>
+              </li>
+              <li>
+                <span class="lab-key">Desk</span>
+                <div class="lab-val">
+                  <strong>ThinkPad T14s · Arch / Fedora</strong>
+                  <span>Split 60% mechanical keyboard (QMK), tmux + Neovim for quick scripts, VS Code for large TS refactors.</span>
+                </div>
+              </li>
+              <li>
+                <span class="lab-key">Reading</span>
+                <div class="lab-val">
+                  <strong>Database Internals &amp; engineering blogs</strong>
+                  <span>Always up for a good post-mortem write-up about distributed queues, clock skew, or bizarre browser quirks.</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="reveal">
+            <h3 class="subhead">Short engineering notes</h3>
+            <ul class="notes-list">
+              <li>
+                <button class="note-btn" type="button" data-note="flaky">
+                  <span class="note-title">Why flaky Playwright tests are usually real product bugs</span>
+                  <span class="note-meta">4 min · Oct 2025</span>
+                  <span class="note-excerpt">Adding <code>retries: 3</code> hides timing races that real users on slow mobile connections hit every day.</span>
+                </button>
+              </li>
+              <li>
+                <button class="note-btn" type="button" data-note="contracts">
+                  <span class="note-title">Start with API contract checks before automating the UI</span>
+                  <span class="note-meta">5 min · Jul 2025</span>
+                  <span class="note-excerpt">How verifying OpenAPI drift in CI eliminated half of our broken staging deployments overnight.</span>
+                </button>
+              </li>
+              <li>
+                <button class="note-btn" type="button" data-note="homelab">
+                  <span class="note-title">What a ₹12k home server taught me about production outages</span>
+                  <span class="note-meta">3 min · Mar 2025</span>
+                  <span class="note-excerpt">Silent disk fills, expired TLS certs, and why testing your backups matters more than taking them.</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 / CONTACT -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-index">06 / Contact</div>
+          <div>
+            <h2 class="section-title">Have a product to build, or a bug nobody can reproduce?</h2>
+            <p class="section-lead">
+              I reply to thoughtful emails within a day. Open to senior full-stack or SDET roles, test-strategy audits, and interesting open-source collaborations.
+            </p>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <div class="reveal">
+            <p style="margin:0; font-size:0.93rem; color:var(--ink-secondary);">
+              Fastest way to reach me is directly by email:
+            </p>
+            <div class="email-box">
+              <span class="email-addr" id="emailAddress">rohan@kulkarnidev.in</span>
+              <button class="copy-btn" type="button" id="copyEmailBtn">Copy</button>
+            </div>
+
+            <ul class="social-list" aria-label="Online profiles">
+              <li>
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer">
+                  GitHub <span>@rohankulkarni ↗</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
+                  LinkedIn <span>/in/rohankulkarni ↗</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://x.com" target="_blank" rel="noopener noreferrer">
+                  X / Twitter <span>@rohan_builds ↗</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://dev.to" target="_blank" rel="noopener noreferrer">
+                  Notes / DEV <span>@rohankulkarni ↗</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <form class="contact-form reveal" id="contactForm" novalidate>
+            <div class="form-grid two-col">
+              <div class="field">
+                <label for="senderName">Name</label>
+                <input id="senderName" name="name" type="text" autocomplete="name" placeholder="Ananya Rao" required>
+                <span class="field-error" id="errName"></span>
+              </div>
+              <div class="field">
+                <label for="senderEmail">Email</label>
+                <input id="senderEmail" name="email" type="email" autocomplete="email" placeholder="ananya@company.com" required>
+                <span class="field-error" id="errEmail"></span>
+              </div>
+            </div>
+
+            <div class="field" style="margin-top:0.85rem;">
+              <label>Topic</label>
+              <div class="topic-group" role="radiogroup" aria-label="Inquiry topic">
+                <div class="topic-option">
+                  <input type="radio" id="tRole" name="topic" value="Engineering / SDET role" checked>
+                  <label for="tRole">Role / Hiring</label>
+                </div>
+                <div class="topic-option">
+                  <input type="radio" id="tAudit" name="topic" value="QA &amp; Test Audit">
+                  <label for="tAudit">QA Audit</label>
+                </div>
+                <div class="topic-option">
+                  <input type="radio" id="tBuild" name="topic" value="Freelance build">
+                  <label for="tBuild">Project build</label>
+                </div>
+                <div class="topic-option">
+                  <input type="radio" id="tChat" name="topic" value="Tech chat">
+                  <label for="tChat">Just say hi</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="field" style="margin-top:1rem;">
+              <label for="senderMsg">Message</label>
+              <textarea id="senderMsg" name="message" placeholder="Brief context, timeline, or link to the repo/product..." required></textarea>
+              <span class="field-error" id="errMsg"></span>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Send message</button>
+              <a class="text-link" id="mailtoFallback" href="mailto:rohan@kulkarnidev.in">Open in email app instead</a>
+            </div>
+
+            <div class="form-status ok" id="formStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© <span id="yearNow">2026</span> Rohan Kulkarni · Built with plain HTML, CSS &amp; vanilla JS.</div>
+      <div class="footer-right">
+        <span class="mono">Last updated Dec 2026</span>
+        <a class="text-link" href="#top" style="font-size:0.82rem;">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       CASE STUDY SLIDE-OVER DRAWER
+       ===================================================================== -->
+  <div class="overlay" id="caseStudyOverlay" role="dialog" aria-modal="true" aria-labelledby="caseStudyTitle" aria-hidden="true">
+    <div class="drawer">
+      <div class="dialog-top">
+        <div>
+          <div class="dialog-eyebrow" id="caseStudyMeta"></div>
+          <h3 class="dialog-title" id="caseStudyTitle"></h3>
+        </div>
+        <button class="icon-btn" type="button" data-close-overlay aria-label="Close case study">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="dialog-body" id="caseStudyBody"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       NOTE READER MODAL
+       ===================================================================== -->
+  <div class="overlay center" id="noteOverlay" role="dialog" aria-modal="true" aria-labelledby="noteTitle" aria-hidden="true">
+    <div class="modal-card">
+      <div class="dialog-top">
+        <div>
+          <div class="dialog-eyebrow" id="noteMeta"></div>
+          <h3 class="dialog-title" id="noteTitle"></h3>
+        </div>
+        <button class="icon-btn" type="button" data-close-overlay aria-label="Close note">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="dialog-body" id="noteBody"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       PRINT-READY RESUME MODAL
+       ===================================================================== -->
+  <div class="overlay center" id="resumeOverlay" role="dialog" aria-modal="true" aria-labelledby="resumeTitle" aria-hidden="true">
+    <div class="modal-card resume-sheet">
+      <div class="dialog-top">
+        <div>
+          <div class="dialog-eyebrow">rohan@kulkarnidev.in · Bengaluru, India · github.com/rohankulkarni</div>
+          <h3 class="dialog-title" id="resumeTitle" style="margin-top:0.25rem;">Rohan Kulkarni — Developer &amp; QA Engineer</h3>
+        </div>
+        <div style="display:flex; gap:0.5rem;">
+          <button class="btn btn-primary" type="button" id="printResumeBtn" style="padding:0.45rem 0.85rem; font-size:0.8rem;">Print / PDF</button>
+          <button class="icon-btn" type="button" data-close-overlay aria-label="Close resume">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <path d="M18 6L6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <h3>Summary</h3>
+      <p style="font-size:0.88rem; color:var(--ink-secondary); margin:0.4rem 0 0;">
+        Full-stack developer and SDET with 5+ years building TypeScript/Go web systems, fast CI test automation, and contract verification tooling. Focused on reliable releases, pragmatic testing budgets, and debuggable systems.
+      </p>
+
+      <h3>Experience</h3>
+      <div class="resume-entry">
+        <div class="resume-entry-head">Senior Software &amp; QA Engineer — Northgrid Financial <span>2023 – Present</span></div>
+        <p>Built payout reconciliation console (React/Go/PostgreSQL). Authored Flakewatch sharded Playwright harness, reducing regression runtime from 42m to 6m 18s with &lt;0.4% flake rate.</p>
+      </div>
+      <div class="resume-entry">
+        <div class="resume-entry-head">SDET / Full-Stack Developer — Clearway Logistics <span>2021 – 2023</span></div>
+        <p>Replaced manual release checklists with automated OpenAPI contract &amp; smoke tests in GitHub Actions. Built Redis-backed webhook retry queues, cutting sync gaps by 84%.</p>
+      </div>
+      <div class="resume-entry">
+        <div class="resume-entry-head">Junior Software Engineer — Verity Systems <span>2020 – 2021</span></div>
+        <p>Shipped accessible scheduling views, PDF export generators, and unit/integration billing tests covering partial refunds and timezone edge cases.</p>
+      </div>
+
+      <h3>Core Skills</h3>
+      <p style="font-size:0.85rem; color:var(--ink-secondary); margin:0.4rem 0 0;">
+        <strong>Dev:</strong> TypeScript, JavaScript, Go, Python, React, Node.js, PostgreSQL, Redis, SQLite, REST/OpenAPI.<br>
+        <strong>QA:</strong> Playwright, Vitest, Jest, k6, Postman/Bruno, axe-core, exploratory &amp; regression strategy.<br>
+        <strong>Ops:</strong> Linux, Docker, GitHub Actions, Nginx, AWS basics, Prometheus/Grafana.
+      </p>
+
+      <h3>Education &amp; Certifications</h3>
+      <p style="font-size:0.85rem; color:var(--ink-secondary); margin:0.4rem 0 0;">
+        B.E. Computer Engineering, Savitribai Phule Pune University (2020) · ISTQB CTFL (2022) · AWS Cloud Practitioner (2024)
+      </p>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- =====================================================================
+       SCRIPT — CLEAN, ZERO-DEPENDENCY INTERACTIVITY
+       ===================================================================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* -------------------------------------------------------------------
+         1. Editable Content Data (Case Studies, Test Inspector, Field Notes)
+         ------------------------------------------------------------------- */
+      const CASE_STUDIES = {
+        flakewatch: {
+          meta: "01 · QA Infrastructure · 2025",
+          title: "Flakewatch — Sharded Playwright & Flake Triage Harness",
+          metrics: [
+            { value: "6m 18s", label: "Full regression CI (was 42m)" },
+            { value: "0.3%", label: "Weekly flake rate" },
+            { value: "11 hrs/wk", label: "Saved on manual reruns" }
+          ],
+          context: "Three product squads shared a single monolithic Playwright suite. As coverage grew past 310 browser specs, CI stalled at 42 minutes and engineers began ignoring red builds because a handful of timing-sensitive tests failed unpredictably.",
+          approach: [
+            "Stored per-spec execution durations in a lightweight SQLite ledger to balance GitHub Actions shards by actual runtime instead of file count.",
+            "Built a Quarantine tag workflow: any test failing >2 times in 7 days on unrelated PRs opens a tracked Slack/GitHub alert with its assigned squad owner and Playwright trace zip.",
+            "Stripped redundant login UI clicks by minting authenticated storage states once per worker, saving ~40 seconds on every shard."
+          ],
+          testing: "Meta-tested the shard balancer itself with unit tests covering skewed duration distributions, empty spec sets, and retry-budget enforcement.",
+          outcome: "Engineers started trusting red builds again. Median PR merge cycle tightened noticeably, and the quarantine view uncovered four genuine frontend race conditions in its first month."
+        },
+        ledgerline: {
+          meta: "02 · Full-Stack Product · 2024",
+          title: "Ledgerline — Reconciliation Console for Marketplace Payouts",
+          metrics: [
+            { value: "1.4M+", label: "Ledger events processed" },
+            { value: "0", label: "Double-payout incidents" },
+            { value: "< 3 hrs", label: "Monthly close (was 2 days)" }
+          ],
+          context: "Finance operators were manually cross-checking bank CSV exports against internal settlement tables to spot missing or mismatched merchant payouts. Any webhook replay risked duplicating state.",
+          approach: [
+            "Designed an append-only ledger schema in PostgreSQL with unique idempotency keys enforced at the database constraint level.",
+            "Built a fast React triage table with keyboard shortcuts, saved filters, and server-side pagination for dispute queues exceeding 50,000 rows.",
+            "Added structured correlation IDs flowing from incoming bank webhooks through Go workers directly into the UI row detail drawer."
+          ],
+          testing: "Combined Go property-based tests for rounding/currency math, API contract tests for duplicate webhook delivery, and Playwright checks covering CSV export integrity and keyboard navigation.",
+          outcome: "Sustained 1.4M+ ledger events cleanly over 12 months. Operations gained self-service replay controls instead of filing engineering tickets."
+        },
+        pactcheck: {
+          meta: "03 · Open Source CLI · 2024",
+          title: "Pactcheck — OpenAPI Contract & Drift Verifier",
+          metrics: [
+            { value: "< 4s", label: "Average PR diff check" },
+            { value: "6 services", label: "Running in internal CI" },
+            { value: "400+", label: "GitHub stars" }
+          ],
+          context: "Most staging breakages weren't crashes—they were quiet API shape changes: a field turning nullable, an enum value renamed, or an error response switching from array to object.",
+          approach: [
+            "Wrote a single Go binary that parses OpenAPI 3.1 specs and validates recorded HAR files or live staging endpoints without spinning up extra proxy containers.",
+            "Emits concise, human-readable diffs highlighting exact JSON paths so PR authors know whether a change is additive or breaking.",
+            "Ships with strict exit codes for CI gates and an allowlist config for deliberate versioned transitions."
+          ],
+          testing: "Verified against a fixture library of 65 intentionally broken and edge-case OpenAPI schemas, including recursive $ref definitions and nullable union types.",
+          outcome: "Cut front-end/back-end integration surprises during releases and became the first line of defense before browser E2E tests even execute."
+        },
+        pulsebox: {
+          meta: "04 · Systems Experiment · 2025",
+          title: "Pulsebox — Low-Power Home Server Uptime & ISP Monitor",
+          metrics: [
+            { value: "9 MB", label: "Single static binary" },
+            { value: "28 MB", label: "Steady-state RAM usage" },
+            { value: "14 W", label: "Whole-node wall power" }
+          ],
+          context: "After experiencing subtle evening packet drops that my ISP dismissed as 'router issues', I wanted lightweight continuous monitoring that didn't require a full Grafana stack on a tiny board.",
+          approach: [
+            "Built a Rust collector polling ICMP/TCP targets, local DNS resolution time, disk SMART health, and UPS battery telemetry on staggered intervals.",
+            "Persists rolling 30-day metrics to SQLite and exports a Prometheus endpoint plus a plain HTML status view.",
+            "Sends debounced outage notifications with attached traceroute snapshots so ISP tickets include concrete timestamps."
+          ],
+          testing: "Used Linux `tc netem` inside a test container to inject packet loss, high jitter, and DNS timeouts to confirm alert debouncing avoided notification storms.",
+          outcome: "Armed with 10 days of timestamped MTR evidence, the ISP escalated a faulty upstream fiber splice and fixed the recurring evening drops."
+        }
+      };
+
+      const TEST_SUITES = {
+        e2e: {
+          summary: [
+            { text: "5 passed", cls: "pass" },
+            { text: "1 quarantined", cls: "flaky" },
+            { text: "Playwright · Chromium + WebKit" },
+            { text: "1m 14s total" }
+          ],
+          specs: [
+            {
+              status: "pass",
+              name: "checkout / rejects expired coupon without clearing cart",
+              time: "2.4s",
+              note: "Verifies inline validation error, intact line items, and preserved subtotal after reload.",
+              code: "await expect(page.getByRole('alert')).toContainText('expired');\nawait expect(cartTotal).toHaveText('₹2,490.00');"
+            },
+            {
+              status: "pass",
+              name: "payouts / idempotent retry button disables on first click",
+              time: "1.9s",
+              note: "Throttles network to slow 3G and double-clicks trigger; ensures exactly one POST /retry hits the backend.",
+              code: "await trigger.dblclick();\nexpect(retryRequests).toHaveLength(1);"
+            },
+            {
+              status: "pass",
+              name: "auth / session refresh preserves active draft form",
+              time: "3.1s",
+              note: "Expires access token mid-edit, triggers silent refresh, and confirms zero lost keystrokes.",
+              code: "await expireAccessCookie(context);\nawait saveBtn.click();\nawait expect(toast).toContainText('Saved');"
+            },
+            {
+              status: "warn",
+              name: "filters / date-range popover closes on Escape (WebKit)",
+              time: "4.6s",
+              note: "Quarantined (owner: @ui-core). Root cause: Safari focus trap releases 1 animation frame late after clear.",
+              code: "// Issue #1142 — reproduced on WebKit 18.2\n// Fixed by awaiting portal unmount before focus return"
+            },
+            {
+              status: "pass",
+              name: "a11y / zero critical axe violations on invoice table",
+              time: "1.2s",
+              note: "Runs axe-core against light and dark themes plus 375px mobile viewport.",
+              code: "const results = await new AxeBuilder({ page }).withTags(['wcag2aa']).analyze();\nexpect(results.violations).toEqual([]);"
+            }
+          ]
+        },
+        api: {
+          summary: [
+            { text: "4 passed", cls: "pass" },
+            { text: "Pactcheck + Supertest" },
+            { text: "OpenAPI 3.1 strict mode" },
+            { text: "3.8s total" }
+          ],
+          specs: [
+            {
+              status: "pass",
+              name: "POST /v2/webhooks/bank ignores duplicate event_id",
+              time: "180ms",
+              note: "Sends identical signed payload concurrently across 5 goroutines; verifies single ledger row inserted.",
+              code: "assert.Equal(t, 1, countRowsByEventID(\"evt_91a8\"))\nassert.Equal(t, http.StatusOK, dupResp.StatusCode)"
+            },
+            {
+              status: "pass",
+              name: "GET /v2/orders/{id} matches OpenAPI response schema",
+              time: "95ms",
+              note: "Checks required keys, ISO-8601 timestamps, currency decimals, and rejects unexpected nulls.",
+              code: "pactcheck validate --spec openapi.yaml --strict\n# 0 breaking diffs across 18 endpoints"
+            },
+            {
+              status: "pass",
+              name: "GET /v2/exports/csv handles empty range with header row",
+              time: "140ms",
+              note: "Prevents blank 0-byte downloads when operators query dates without settlements.",
+              code: "expect(res.headers['content-type']).toMatch(/text\\/csv/);\nexpect(lines[0]).toBe('id,merchant_id,amount,settled_at');"
+            },
+            {
+              status: "pass",
+              name: "POST /v2/refunds blocks amount exceeding captured balance",
+              time: "110ms",
+              note: "Covers multi-partial-refund sequence rounding down to the smallest currency unit (paise).",
+              code: "expect(res.status).toBe(422);\nexpect(res.body.code).toBe('REFUND_EXCEEDS_CAPTURED');"
+            }
+          ]
+        },
+        load: {
+          summary: [
+            { text: "All thresholds met", cls: "pass" },
+            { text: "k6 · 500 virtual users" },
+            { text: "p95 latency 148ms" },
+            { text: "5m soak run" }
+          ],
+          specs: [
+            {
+              status: "pass",
+              name: "webhook ingest sustained 1,200 req/s",
+              time: "p95 92ms",
+              note: "Zero dropped jobs; queue drain finished 11 seconds after traffic ramp-down.",
+              code: "http_req_duration: ['p(95)<250']  // actual: 92ms\nhttp_req_failed:   ['rate<0.01']  // actual: 0.00%"
+            },
+            {
+              status: "pass",
+              name: "ledger list pagination under concurrent writes",
+              time: "p95 148ms",
+              note: "Verified cursor pagination never skipped or duplicated rows during live webhook bursts.",
+              code: "checks: ['cursor_unique_rows > 0.999'] // actual: 100%"
+            },
+            {
+              status: "pass",
+              name: "PostgreSQL pool saturation headroom check",
+              time: "68% peak",
+              note: "Previously hit 99% at 1,800 RPS before adding PgBouncer transaction pooling.",
+              code: "db_pool_in_use_max: 34 / 50 connections\nidle_wait_ms_p99: 4.2ms"
+            }
+          ]
+        }
+      };
+
+      const NOTES = {
+        flaky: {
+          meta: "Field Note · 4 min read · October 2025",
+          title: "Why flaky Playwright tests are usually real product bugs",
+          paragraphs: [
+            "Every team eventually has that conversation: 'The checkout spec failed again, just re-run the job.' It feels harmless once or twice, until engineers stop investigating red CI builds entirely.",
+            "When I actually dug into ten 'flaky' tests on our core dashboard, seven of them weren't Playwright timing issues at all. They exposed missing optimistic-lock checks, debounced search inputs racing old responses back into state, and modal focus traps dropping Escape events on slower CPUs.",
+            "My rule now is simple: set retries to 1 at most to collect a trace, tag any test that flaps twice in a week, and assign an owner to fix either the app code or the synchronization assertion. A small suite you completely trust beats a huge suite you ignore."
+          ]
+        },
+        contracts: {
+          meta: "Field Note · 5 min read · July 2025",
+          title: "Start with API contract checks before automating the UI",
+          paragraphs: [
+            "Browser end-to-end tests are great at verifying critical user journeys, and terrible at diagnosing why a backend field silently flipped from a string to null.",
+            "Before adding another 20 UI specs, check your contract boundary. Running a lightweight OpenAPI validator against staging responses and pull-request previews catches schema drift in seconds, gives exact JSON path errors, and runs without spinning up a single browser instance.",
+            "Once your API contracts are locked down, your browser suite can stay lean, fast, and laser-focused on flows that actually interact with state, layout, and user input."
+          ]
+        },
+        homelab: {
+          meta: "Field Note · 3 min read · March 2025",
+          title: "What a ₹12k home server taught me about production outages",
+          paragraphs: [
+            "Running a couple of boring services on a low-power home box builds engineering instincts surprisingly fast. You quickly experience DNS caching confusion, silent disk exhaustion from unrotated Docker logs, and TLS certs expiring at 2 a.m.",
+            "The biggest lesson was around backups: a cron job returning exit code 0 doesn't prove your restore works. Once a quarter I wipe a scratch VM and restore from my off-site restic snapshot just to watch it come back up cleanly.",
+            "It's cheap, fun tinkering—and it makes debugging real production incidents feel noticeably calmer."
+          ]
+        }
+      };
+
+      /* -------------------------------------------------------------------
+         2. Theme Toggle (persisted cleanly)
+         ------------------------------------------------------------------- */
+      const root = document.documentElement;
+      const themeToggle = document.getElementById("themeToggle");
+      const iconSun = document.getElementById("themeIconSun");
+      const iconMoon = document.getElementById("themeIconMoon");
+
+      function applyTheme(theme) {
+        root.setAttribute("data-theme", theme);
+        const isDark = theme === "dark";
+        iconSun.hidden = !isDark;
+        iconMoon.hidden = isDark;
+        themeToggle.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute("content", isDark ? "#121210" : "#F6F5F1");
+      }
+
+      const savedTheme = localStorage.getItem("rk_theme");
+      if (savedTheme === "dark" || savedTheme === "light") {
+        applyTheme(savedTheme);
+      } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        applyTheme("dark");
+      }
+
+      themeToggle.addEventListener("click", function () {
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        localStorage.setItem("rk_theme", next);
+      });
+
+      /* -------------------------------------------------------------------
+         3. Mobile Menu
+         ------------------------------------------------------------------- */
+      const menuToggle = document.getElementById("menuToggle");
+      const mobileMenu = document.getElementById("mobileMenu");
+
+      function setMenuOpen(open) {
+        mobileMenu.classList.toggle("open", open);
+        mobileMenu.setAttribute("aria-hidden", String(!open));
+        menuToggle.setAttribute("aria-expanded", String(open));
+        menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        document.body.style.overflow = open ? "hidden" : "";
+      }
+
+      menuToggle.addEventListener("click", function () {
+        setMenuOpen(!mobileMenu.classList.contains("open"));
+      });
+
+      mobileMenu.querySelectorAll("a, button").forEach(function (el) {
+        el.addEventListener("click", function () { setMenuOpen(false); });
+      });
+
+      /* -------------------------------------------------------------------
+         4. Live IST Clock & Current Year
+         ------------------------------------------------------------------- */
+      const liveClock = document.getElementById("liveClock");
+      const yearNow = document.getElementById("yearNow");
+      yearNow.textContent = String(new Date().getFullYear());
+
+      function updateClock() {
+        try {
+          const fmt = new Intl.DateTimeFormat("en-GB", {
+            timeZone: "Asia/Kolkata",
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: false
+          });
+          liveClock.textContent = fmt.format(new Date()) + " IST";
+        } catch (err) {
+          liveClock.textContent = "IST (UTC+5:30)";
+        }
+      }
+      updateClock();
+      setInterval(updateClock, 30000);
+
+      /* -------------------------------------------------------------------
+         5. Scrollspy & Reveal Observer
+         ------------------------------------------------------------------- */
+      const navLinks = Array.from(document.querySelectorAll(".nav-links a"));
+      const sections = navLinks
+        .map(function (a) { return document.querySelector(a.getAttribute("href")); })
+        .filter(Boolean);
+
+      if ("IntersectionObserver" in window) {
+        const revealObs = new IntersectionObserver(function (entries, obs) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: "0px 0px -30px 0px" });
+
+        document.querySelectorAll(".reveal").forEach(function (el) {
+          revealObs.observe(el);
+        });
+
+        const spyObs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              const id = "#" + entry.target.id;
+              navLinks.forEach(function (a) {
+                a.classList.toggle("active", a.getAttribute("href") === id);
+              });
+            }
+          });
+        }, { rootMargin: "-35% 0px -55% 0px" });
+
+        sections.forEach(function (sec) { spyObs.observe(sec); });
+      } else {
+        document.querySelectorAll(".reveal").forEach(function (el) {
+          el.classList.add("is-visible");
+        });
+      }
+
+      /* -------------------------------------------------------------------
+         6. Project Filtering
+         ------------------------------------------------------------------- */
+      const projectRows = Array.from(document.querySelectorAll(".project-row"));
+      const filterTabs = Array.from(document.querySelectorAll(".filter-tab"));
+
+      document.getElementById("countAll").textContent = " (" + projectRows.length + ")";
+      document.getElementById("countEngineering").textContent = " (" + projectRows.filter(function (r) { return r.dataset.category === "engineering"; }).length + ")";
+      document.getElementById("countQa").textContent = " (" + projectRows.filter(function (r) { return r.dataset.category === "qa"; }).length + ")";
+      document.getElementById("countExperiment").textContent = " (" + projectRows.filter(function (r) { return r.dataset.category === "experiment"; }).length + ")";
+
+      filterTabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          const filter = tab.dataset.filter;
+          filterTabs.forEach(function (t) { t.setAttribute("aria-pressed", String(t === tab)); });
+          projectRows.forEach(function (row) {
+            const match = filter === "all" || row.dataset.category === filter;
+            row.hidden = !match;
+          });
+        });
+      });
+
+      /* -------------------------------------------------------------------
+         7. Interactive CI Test Run Inspector
+         ------------------------------------------------------------------- */
+      const suiteSummary = document.getElementById("suiteSummary");
+      const specList = document.getElementById("specList");
+      const suiteTabs = Array.from(document.querySelectorAll(".inspector-tab"));
+
+      function renderSuite(key) {
+        const suite = TEST_SUITES[key];
+        if (!suite) return;
+
+        suiteSummary.innerHTML = suite.summary.map(function (item) {
+          return '<span class="' + (item.cls || "") + '">' + item.text + "</span>";
+        }).join("");
+
+        specList.innerHTML = suite.specs.map(function (spec, idx) {
+          const badgeClass = spec.status === "pass" ? "badge-pass" : "badge-warn";
+          const badgeLabel = spec.status === "pass" ? "PASS" : "QUAR";
+          const openClass = idx === 0 ? " open" : "";
+          const escapedCode = spec.code
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;");
+          return (
+            '<li class="spec-item' + openClass + '">' +
+              '<button class="spec-trigger" type="button" aria-expanded="' + (idx === 0 ? "true" : "false") + '">' +
+                '<span class="badge ' + badgeClass + '">' + badgeLabel + "</span>" +
+                '<span class="spec-name">' + spec.name + "</span>" +
+                '<span class="spec-time">' + spec.time + "</span>" +
+              "</button>" +
+              '<div class="spec-detail">' +
+                spec.note +
+                "<code>" + escapedCode + "</code>" +
+              "</div>" +
+            "</li>"
+          );
+        }).join("");
+
+        specList.querySelectorAll(".spec-trigger").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const item = btn.closest(".spec-item");
+            const nowOpen = !item.classList.contains("open");
+            item.classList.toggle("open", nowOpen);
+            btn.setAttribute("aria-expanded", String(nowOpen));
+          });
+        });
+      }
+
+      suiteTabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          suiteTabs.forEach(function (t) { t.setAttribute("aria-selected", String(t === tab)); });
+          renderSuite(tab.dataset.suite);
+        });
+      });
+
+      renderSuite("e2e");
+
+      /* -------------------------------------------------------------------
+         8. Overlays (Case Studies, Notes, Printable Resume)
+         ------------------------------------------------------------------- */
+      let activeOverlay = null;
+      let lastFocused = null;
+
+      function openOverlay(overlay) {
+        lastFocused = document.activeElement;
+        activeOverlay = overlay;
+        overlay.classList.add("open");
+        overlay.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        const closeBtn = overlay.querySelector("[data-close-overlay]");
+        if (closeBtn) closeBtn.focus();
+      }
+
+      function closeOverlay() {
+        if (!activeOverlay) return;
+        activeOverlay.classList.remove("open");
+        activeOverlay.setAttribute("aria-hidden", "true");
+        activeOverlay = null;
+        document.body.style.overflow = "";
+        if (lastFocused && typeof lastFocused.focus === "function") {
+          lastFocused.focus();
+        }
+      }
+
+      document.querySelectorAll(".overlay").forEach(function (overlay) {
+        overlay.addEventListener("click", function (e) {
+          if (e.target === overlay) closeOverlay();
+        });
+      });
+
+      document.querySelectorAll("[data-close-overlay]").forEach(function (btn) {
+        btn.addEventListener("click", closeOverlay);
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          if (activeOverlay) closeOverlay();
+          else if (mobileMenu.classList.contains("open")) setMenuOpen(false);
+        }
+      });
+
+      // Open Case Study drawer
+      const caseOverlay = document.getElementById("caseStudyOverlay");
+      document.querySelectorAll("[data-project]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const data = CASE_STUDIES[btn.dataset.project];
+          if (!data) return;
+          document.getElementById("caseStudyMeta").textContent = data.meta;
+          document.getElementById("caseStudyTitle").textContent = data.title;
+          document.getElementById("caseStudyBody").innerHTML =
+            '<div class="dialog-metrics">' +
+              data.metrics.map(function (m) {
+                return '<div class="metric-box"><strong>' + m.value + "</strong><span>" + m.label + "</span></div>";
+              }).join("") +
+            "</div>" +
+            "<h4>Context</h4><p>" + data.context + "</p>" +
+            "<h4>Approach &amp; Key Decisions</h4><ul>" +
+              data.approach.map(function (line) { return "<li>" + line + "</li>"; }).join("") +
+            "</ul>" +
+            "<h4>Testing Strategy</h4><p>" + data.testing + "</p>" +
+            "<h4>Outcome</h4><p>" + data.outcome + "</p>";
+          openOverlay(caseOverlay);
+        });
+      });
+
+      // Open Field Note modal
+      const noteOverlay = document.getElementById("noteOverlay");
+      document.querySelectorAll("[data-note]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const data = NOTES[btn.dataset.note];
+          if (!data) return;
+          document.getElementById("noteMeta").textContent = data.meta;
+          document.getElementById("noteTitle").textContent = data.title;
+          document.getElementById("noteBody").innerHTML = data.paragraphs
+            .map(function (p) { return "<p>" + p + "</p>"; })
+            .join("");
+          openOverlay(noteOverlay);
+        });
+      });
+
+      // Open Resume modal & print handler
+      const resumeOverlay = document.getElementById("resumeOverlay");
+      document.querySelectorAll("[data-open-resume]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          openOverlay(resumeOverlay);
+        });
+      });
+
+      document.getElementById("printResumeBtn").addEventListener("click", function () {
+        document.body.classList.add("printing-resume");
+        window.print();
+        setTimeout(function () {
+          document.body.classList.remove("printing-resume");
+        }, 500);
+      });
+
+      /* -------------------------------------------------------------------
+         9. Toast & Copy Email
+         ------------------------------------------------------------------- */
+      const toast = document.getElementById("toast");
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove("show");
+        }, 2200);
+      }
+
+      const EMAIL = document.getElementById("emailAddress").textContent.trim();
+      const copyEmailBtn = document.getElementById("copyEmailBtn");
+      const heroCopyEmail = document.getElementById("heroCopyEmail");
+
+      function copyEmail(triggerBtn) {
+        function done() {
+          showToast("Copied " + EMAIL);
+          if (triggerBtn === copyEmailBtn) {
+            copyEmailBtn.textContent = "Copied";
+            copyEmailBtn.classList.add("copied");
+            setTimeout(function () {
+              copyEmailBtn.textContent = "Copy";
+              copyEmailBtn.classList.remove("copied");
+            }, 2000);
+          }
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(EMAIL).then(done).catch(fallback);
+        } else {
+          fallback();
+        }
+
+        function fallback() {
+          const tmp = document.createElement("textarea");
+          tmp.value = EMAIL;
+          tmp.setAttribute("readonly", "");
+          tmp.style.position = "absolute";
+          tmp.style.left = "-9999px";
+          document.body.appendChild(tmp);
+          tmp.select();
+          document.execCommand("copy");
+          document.body.removeChild(tmp);
+          done();
+        }
+      }
+
+      copyEmailBtn.addEventListener("click", function () { copyEmail(copyEmailBtn); });
+      heroCopyEmail.addEventListener("click", function () { copyEmail(heroCopyEmail); });
+
+      /* -------------------------------------------------------------------
+         10. Contact Form Validation (client-side + mailto handoff)
+         ------------------------------------------------------------------- */
+      const form = document.getElementById("contactForm");
+      const nameInput = document.getElementById("senderName");
+      const emailInput = document.getElementById("senderEmail");
+      const msgInput = document.getElementById("senderMsg");
+      const errName = document.getElementById("errName");
+      const errEmail = document.getElementById("errEmail");
+      const errMsg = document.getElementById("errMsg");
+      const formStatus = document.getElementById("formStatus");
+      const mailtoFallback = document.getElementById("mailtoFallback");
+
+      function validateForm() {
+        let valid = true;
+        errName.textContent = "";
+        errEmail.textContent = "";
+        errMsg.textContent = "";
+        nameInput.classList.remove("invalid");
+        emailInput.classList.remove("invalid");
+        msgInput.classList.remove("invalid");
+
+        if (nameInput.value.trim().length < 2) {
+          errName.textContent = "Please enter your name.";
+          nameInput.classList.add("invalid");
+          valid = false;
+        }
+        const emailVal = emailInput.value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+          errEmail.textContent = "Please enter a valid email address.";
+          emailInput.classList.add("invalid");
+          valid = false;
+        }
+        if (msgInput.value.trim().length < 10) {
+          errMsg.textContent = "Add a quick sentence or two (at least 10 characters).";
+          msgInput.classList.add("invalid");
+          valid = false;
+        }
+        return valid;
+      }
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        formStatus.classList.remove("show");
+        if (!validateForm()) return;
+
+        const checkedTopic = form.querySelector('input[name="topic"]:checked');
+        const topic = checkedTopic ? checkedTopic.value : "Inquiry";
+        const subject = encodeURIComponent("[" + topic + "] from " + nameInput.value.trim());
+        const body = encodeURIComponent(
+          msgInput.value.trim() + "\n\n— " + nameInput.value.trim() + " (" + emailInput.value.trim() + ")"
+        );
+        mailtoFallback.href = "mailto:" + EMAIL + "?subject=" + subject + "&body=" + body;
+
+        formStatus.textContent =
+          "Message validated locally. Connect this form to Formspree/Resend in production—or click 'Open in email app instead' to send your drafted note right now.";
+        formStatus.classList.add("show");
+        form.reset();
+        showToast("Draft ready");
+      });
+    })();
+  </script>
+</body>
+</html>

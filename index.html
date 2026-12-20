@@ -325,7 +325,7 @@
         </div>
         <div class="sidebar-gym-status">
           <span class="live-dot"></span>
-          <span>Kokar, Ranchi • 5:00–11:00 AM &amp; 3:30–8:30 PM</span>
+          <span>Kokar, Ranchi • 5:30–11:00 AM &amp; 3:30–9:30 PM</span>
         </div>
       </div>
     </div>
@@ -519,8 +519,9 @@
           </div>
           <h2 class="section-title">MEMBERSHIP: <span>PLANS & FEES</span></h2>
           <p class="section-subtitle">
-            Honest pricing with no hidden charges. Separate Cardio and Non-Cardio plans are available, plus one-on-one
-            personal training. One-time registration fee: ₹499.
+            Separate Cardio &amp; Non-Cardio plans, plus 1-on-1 personal training.
+            <span class="pricing-offer-highlight">Seasonal offers available—enquire for the latest deals or visit us to
+              try the gym.</span>
           </p>
         </div>
 
@@ -565,6 +566,9 @@
             </svg>
           </button>
         </div>
+
+        <!-- Dedicated Personal Training Highlight Strip (Populated from plans.json category: "addon") -->
+        <div id="personal-training-strip" class="pt-strip-container"></div>
       </div>
     </section>
 
@@ -590,13 +594,13 @@
             <div class="magazine-page page-left" id="mag-left-page">
               <div class="mag-left-content">
                 <img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?auto=format&fit=crop&w=800&q=85"
-                  alt="Arjun Mehta" class="mag-full-photo" loading="eager" />
+                  alt="Vikas Ravi" class="mag-full-photo" loading="eager" />
                 <div class="mag-photo-overlay"></div>
                 <div class="mag-photo-top-badge">
                   <span class="mag-badge-exp">8+ Years Experience</span>
                 </div>
                 <div class="mag-photo-bottom-info">
-                  <h3 class="mag-coach-name">Arjun Mehta</h3>
+                  <h3 class="mag-coach-name">Vikas Ravi</h3>
                   <div class="mag-coach-role-wrap">
                     <span class="mag-coach-role">Strength &amp; Conditioning Coach</span>
                     <span class="mag-inline-info-icon" title="View Credentials &amp; Bio" aria-label="View Info">
@@ -622,7 +626,7 @@
                 <div class="mag-watermark-logo" aria-hidden="true"></div>
                 <div class="mag-meta-top">
                   <span class="mag-tag-accent">CREDENTIALS &amp; SPECIALTIES</span>
-                  <a href="#" class="mag-insta-icon" target="_blank" rel="noopener" title="Arjun Mehta on Instagram"
+                  <a href="#" class="mag-insta-icon" target="_blank" rel="noopener" title="Vikas Ravi on Instagram"
                     aria-label="Instagram">
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                       stroke-width="2.3">
@@ -655,8 +659,8 @@
                         <polyline points="15 18 9 12 15 6"></polyline>
                       </svg>
                     </button>
-                    <span class="mag-coach-counter">1/4</span>
-                    <button class="mag-page-arrow-btn next" data-dir="next" aria-label="Next Coach" title="Next Coach">
+                    <span class="mag-coach-counter">1/1</span>
+                    <button class="mag-page-arrow-btn next" data-dir="next" aria-label="Next Coach" disabled title="Next Coach">
                       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                         stroke-width="2.5">
                         <polyline points="9 18 15 12 9 6"></polyline>
@@ -686,7 +690,7 @@
           </div>
           <!-- Minimalist Mobile Counter Pill -->
           <div class="coaches-mobile-indicator">
-            <span class="coaches-counter-badge" id="coaches-counter-badge">1 / 4</span>
+            <span class="coaches-counter-badge" id="coaches-counter-badge">1 / 1</span>
           </div>
         </div>
       </div>
@@ -915,8 +919,9 @@
         <div class="faqs-toggle-wrap" id="faqs-toggle-wrap" style="display: none;">
           <button type="button" class="faqs-toggle-btn" id="faqs-toggle-btn" aria-expanded="false">
             <span id="faqs-toggle-label">Show More Questions</span>
-            <svg class="faqs-toggle-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-              stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="faqs-toggle-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+              aria-hidden="true">
               <polyline points="6 9 12 15 18 9"></polyline>
             </svg>
           </button>
@@ -977,7 +982,8 @@
               </div>
               <div class="contact-item-text">
                 <h4>Operating Hours</h4>
-                <p><strong>Mon – Sat:</strong> <span id="timings-weekday-display">5:00 AM – 11:00 AM &amp; 3:30 PM – 8:30 PM</span></p>
+                <p><strong>Mon – Sat:</strong> <span id="timings-weekday-display">5:30 AM – 11:00 AM &amp; 3:30 PM –
+                    9:30 PM</span></p>
                 <p><strong>Sunday:</strong> <span id="timings-sunday-display">Closed</span></p>
               </div>
             </div>
@@ -1004,8 +1010,8 @@
                     </svg>
                     <span>Instagram</span>
                   </a>
-                  <a href="https://facebook.com/ironspiritunisexgym" target="_blank" rel="noopener" class="contact-social-chip"
-                    id="contact-facebook-link" aria-label="Follow us on Facebook">
+                  <a href="https://facebook.com/ironspiritunisexgym" target="_blank" rel="noopener"
+                    class="contact-social-chip" id="contact-facebook-link" aria-label="Follow us on Facebook">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
                       stroke-linecap="round" stroke-linejoin="round">
                       <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
@@ -1047,8 +1053,9 @@
           <!-- Stylized Map View with Interactive Overlay (Desktop Dynamic Iframe / Mobile Zero-Data Link) -->
           <div class="map-container" id="map-container"
             data-map-src="https://maps.google.com/maps?q=Iron+Spirit+Unisex+Gym,+Hazaribagh+Rd,+opposite+Yamaha+showroom,+Khorha+Toli,+Kokar,+Ranchi,+Jharkhand+834001&t=&z=16&ie=UTF8&iwloc=B&output=embed">
-            <a href="https://www.google.com/maps/search/?api=1&query=Iron+Spirit+Unisex+Gym+Kokar+Ranchi&query_place_id=ChIJ22ov4czj9DkRJWHg0iO1GWk" target="_blank" rel="noopener"
-              class="map-overlay-layer" aria-label="Open Iron Spirit Gym location in Google Maps">
+            <a href="https://www.google.com/maps/search/?api=1&query=Iron+Spirit+Unisex+Gym+Kokar+Ranchi&query_place_id=ChIJ22ov4czj9DkRJWHg0iO1GWk"
+              target="_blank" rel="noopener" class="map-overlay-layer"
+              aria-label="Open Iron Spirit Gym location in Google Maps">
               <span class="map-overlay-pill">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
                   <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>

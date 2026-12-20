@@ -1,9 +1,9 @@
 [
   {
     "id": "monthly",
-    "name": "Monthly Plan",
+    "name": "Monthly",
     "period": "Monthly",
-    "billingCycle": "Billed Monthly • ₹499 one-time registration",
+    "billingCycle": "Billed Monthly • +₹499 one-time registration",
     "price": "1,200",
     "nonCardioPrice": "1,200",
     "cardioPrice": "1,500",
@@ -11,23 +11,16 @@
     "originalPrice": "",
     "popular": false,
     "badge": "Flexible Monthly",
-    "description": "Flexible monthly membership with your choice of Non-Cardio or Cardio access.",
-    "features": [
-      { "text": "One-time registration fee: ₹499 (new members)", "included": true },
-      { "text": "Modern strength & weight equipment", "included": true },
-      { "text": "Clean & safe unisex environment", "included": true },
-      { "text": "Expert floor trainer support", "included": true },
-      { "text": "Mon–Sat (Sunday closed)", "included": true },
-      { "text": "Cardio machines only in Cardio plan", "included": false }
-    ],
+    "description": "Flexible monthly membership with your choice of Non-Cardio or Cardio.",
+    "features": [],
     "ctaText": "Join Monthly Plan",
     "whatsappPrefill": "Hi Iron Spirit Gym! I want details for the Monthly Plan (Non-Cardio ₹1,200 / Cardio ₹1,500)."
   },
   {
     "id": "quarterly",
-    "name": "Quarterly Plan (3 Months)",
+    "name": "Quarterly",
     "period": "Quarterly",
-    "billingCycle": "Billed every 3 Months • ₹499 one-time registration",
+    "billingCycle": "Billed every 3 Months • No registration fee",
     "price": "3,299",
     "nonCardioPrice": "3,299",
     "cardioPrice": "3,999",
@@ -36,22 +29,15 @@
     "popular": true,
     "badge": "Most Popular",
     "description": "3-month plan ideal for building consistency and seeing steady progress.",
-    "features": [
-      { "text": "One-time registration fee: ₹499 (new members)", "included": true },
-      { "text": "Modern strength & weight equipment", "included": true },
-      { "text": "Clean & safe unisex environment", "included": true },
-      { "text": "Expert floor trainer support", "included": true },
-      { "text": "Mon–Sat (Sunday closed)", "included": true },
-      { "text": "Cardio machines only in Cardio plan", "included": false }
-    ],
+    "features": [],
     "ctaText": "Join Quarterly Plan",
     "whatsappPrefill": "Hi Iron Spirit Gym! I want details for the Quarterly Plan (Non-Cardio ₹3,299 / Cardio ₹3,999)."
   },
   {
     "id": "half-yearly",
-    "name": "Half Yearly Plan (6 Months)",
+    "name": "Half Yearly",
     "period": "Half Yearly",
-    "billingCycle": "Billed every 6 Months • ₹499 one-time registration",
+    "billingCycle": "Billed every 6 Months • No registration fee",
     "price": "5,999",
     "nonCardioPrice": "5,999",
     "cardioPrice": "6,999",
@@ -60,22 +46,15 @@
     "popular": false,
     "badge": "Steady Progress",
     "description": "6-month plan with better long-term value for dedicated training.",
-    "features": [
-      { "text": "One-time registration fee: ₹499 (new members)", "included": true },
-      { "text": "Modern strength & weight equipment", "included": true },
-      { "text": "Clean & safe unisex environment", "included": true },
-      { "text": "Expert floor trainer support", "included": true },
-      { "text": "Mon–Sat (Sunday closed)", "included": true },
-      { "text": "Cardio machines only in Cardio plan", "included": false }
-    ],
+    "features": [],
     "ctaText": "Join Half Yearly Plan",
     "whatsappPrefill": "Hi Iron Spirit Gym! I want details for the Half Yearly Plan (Non-Cardio ₹5,999 / Cardio ₹6,999)."
   },
   {
     "id": "annual",
-    "name": "1 Year Plan",
+    "name": "1 Year",
     "period": "Annual",
-    "billingCycle": "Billed Yearly • ₹499 one-time registration",
+    "billingCycle": "Billed Yearly • No registration fee",
     "price": "8,999",
     "nonCardioPrice": "8,999",
     "cardioPrice": "9,999",
@@ -84,36 +63,24 @@
     "popular": false,
     "badge": "Best Value",
     "description": "Full-year commitment at our lowest effective monthly rate.",
-    "features": [
-      { "text": "One-time registration fee: ₹499 (new members)", "included": true },
-      { "text": "Modern strength & weight equipment", "included": true },
-      { "text": "Clean & safe unisex environment", "included": true },
-      { "text": "Expert floor trainer support", "included": true },
-      { "text": "Mon–Sat (Sunday closed)", "included": true },
-      { "text": "Cardio machines only in Cardio plan", "included": false }
-    ],
+    "features": [],
     "ctaText": "Join 1 Year Plan",
     "whatsappPrefill": "Hi Iron Spirit Gym! I want details for the 1 Year Plan (Non-Cardio ₹8,999 / Cardio ₹9,999)."
   },
   {
     "id": "personal-training",
+    "category": "addon",
     "name": "Personal Training",
     "period": "Monthly",
-    "billingCycle": "Billed Monthly • 1-on-1 Coaching",
+    "billingCycle": "/ month (excl. membership)",
     "price": "6,000",
     "currency": "₹",
     "originalPrice": "",
     "popular": false,
     "badge": "1-on-1 Coaching",
-    "description": "Dedicated monthly personal training with expert trainers for focused guidance.",
-    "features": [
-      { "text": "Dedicated expert trainer guidance", "included": true },
-      { "text": "Tailored workout planning for your goals", "included": true },
-      { "text": "Exercise form correction & support", "included": true },
-      { "text": "All fitness levels welcome", "included": true },
-      { "text": "Mon–Sat (Sunday closed)", "included": true }
-    ],
-    "ctaText": "Enquire Personal Training",
+    "description": "Custom workouts, form correction & diet support.",
+    "features": [],
+    "ctaText": "Enquire Now",
     "whatsappPrefill": "Hi Iron Spirit Gym! I am interested in Personal Training (₹6,000/month). Please share slot details."
   }
 ]

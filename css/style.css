@@ -2281,6 +2281,7 @@ a {
 
 .plan-header {
   margin-bottom: 20px;
+  text-align: center;
 }
 
 .plan-name {
@@ -2298,6 +2299,12 @@ a {
   margin-bottom: 24px;
   padding-bottom: 20px;
   border-bottom: 1px solid var(--border-subtle);
+}
+
+.plan-price-wrap:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
 }
 
 .price-flex {
@@ -2331,6 +2338,7 @@ a {
   font-size: 0.8rem;
   color: var(--text-muted);
   margin-top: 8px;
+  text-align: center;
 }
 
 .plan-dual-prices {
@@ -2387,6 +2395,133 @@ a {
   width: 1px;
   height: 36px;
   background: var(--border-medium);
+}
+
+/* Dedicated Personal Training Highlight Strip */
+.pricing-section .section-subtitle {
+  max-width: 780px;
+  text-wrap: balance;
+}
+
+.pricing-offer-highlight {
+  display: block;
+  margin-top: 8px;
+  color: var(--red);
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.pt-strip-container {
+  max-width: 980px;
+  margin: 30px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pt-highlight-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 26px 32px;
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--red);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-subtle);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.pt-highlight-card:hover {
+  border-color: var(--border-medium);
+  border-left-color: var(--red);
+  box-shadow: var(--shadow-card);
+}
+
+.pt-highlight-info {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.pt-highlight-eyebrow {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--red);
+  margin-bottom: 6px;
+}
+
+.pt-highlight-title {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.pt-highlight-desc {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.pt-highlight-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.pt-btn-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pt-highlight-price {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.pt-price-figure {
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  font-weight: 900;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.pt-price-cycle {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-left: 2px;
+}
+
+.pt-enquire-btn,
+.pt-profile-btn {
+  padding: 11px 22px;
+  font-size: 0.88rem;
+}
+
+.pt-profile-btn {
+  background: transparent;
+  color: var(--text-primary);
+  border-color: var(--border-medium);
+}
+
+.pt-profile-btn:hover {
+  background: var(--red-muted);
+  border-color: var(--red);
+  color: var(--red);
 }
 
 .plan-features {
@@ -6162,6 +6297,11 @@ ul#card-list li .card:hover {
   gap: 10px;
 }
 
+.contact-modal-card.is-primary {
+  background: rgba(232, 43, 53, 0.04);
+  border: 1.5px solid rgba(232, 43, 53, 0.35);
+}
+
 .contact-modal-card-info {
   display: flex;
   flex-direction: column;
@@ -7007,6 +7147,64 @@ ul#card-list li .card:hover {
     height: 30px;
   }
 
+  .pt-strip-container {
+    margin-top: 22px;
+  }
+
+  .pt-highlight-card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 18px 16px;
+    border-radius: 18px;
+    border: 1.5px solid rgba(232, 43, 53, 0.3);
+  }
+
+  .pt-highlight-title {
+    font-size: 1.2rem;
+    margin-bottom: 4px;
+  }
+
+  .pt-highlight-desc {
+    font-size: 0.82rem;
+    line-height: 1.4;
+  }
+
+  .pt-highlight-actions {
+    width: 100%;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .pt-highlight-price {
+    flex-wrap: wrap;
+    row-gap: 2px;
+    white-space: normal;
+  }
+
+  .pt-price-figure {
+    font-size: 1.85rem;
+  }
+
+  .pt-price-cycle {
+    font-size: 0.78rem;
+  }
+
+  .pt-btn-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    gap: 8px;
+  }
+
+  .pt-enquire-btn,
+  .pt-profile-btn {
+    width: 100%;
+    padding: 10px 10px;
+    font-size: 0.8rem;
+    gap: 6px;
+  }
+
   .plan-features {
     gap: 10px;
     margin-bottom: 22px;
@@ -7578,15 +7776,42 @@ ul#card-list li .card:hover {
 }
 
 .review-qr-frame {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  width: 234px;
+  height: 234px;
   padding: 12px;
   border-radius: 16px;
-  background: #ffffff;
+  background: #f1f5f9;
   border: 1.5px solid rgba(232, 43, 53, 0.2);
   box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
   margin-bottom: 18px;
+  overflow: hidden;
+}
+
+.review-qr-frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(226, 232, 240, 0) 0%,
+    rgba(255, 255, 255, 0.75) 50%,
+    rgba(226, 232, 240, 0) 100%
+  );
+  animation: skeleton-shimmer 1.4s infinite cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateX(-100%);
+  pointer-events: none;
+}
+
+.review-qr-frame.is-loaded {
+  background: #ffffff;
+}
+
+.review-qr-frame.is-loaded::before {
+  display: none;
 }
 
 .review-qr-frame img {
@@ -7594,6 +7819,12 @@ ul#card-list li .card:hover {
   width: 210px;
   height: 210px;
   border-radius: 8px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.review-qr-frame img.is-loaded {
+  opacity: 1;
 }
 
 .review-qr-link-btn {

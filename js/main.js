@@ -852,23 +852,32 @@ document.addEventListener('DOMContentLoaded', () => {
     } else if (emailLink) {
       emailLink.style.display = 'none';
     }
+    function formatDisplayNumber(num) {
+      const digits = String(num || '').replace(/\D/g, '');
+      if (digits.length === 12 && digits.startsWith('91')) {
+        return `+91 ${digits.slice(2, 7)} ${digits.slice(7)}`;
+      }
+      return String(num || '').startsWith('+') ? num : `+${num}`;
+    }
+
     // 3. WhatsApp & Phone Line Selection Handlers (Modal Drawer)
     function triggerWhatsAppModal(e) {
       if (e) e.preventDefault();
       const cardsHtml = whatsapps.map(w => {
+        const displayNum = formatDisplayNumber(w.number);
         const link = `https://wa.me/${w.number}?text=${encodeURIComponent(w.message || contact.whatsappMessage || '')}`;
         return `
-          <div class="contact-modal-card">
+          <div class="contact-modal-card${w.primary ? ' is-primary' : ''}">
             <div class="contact-modal-card-info">
               <span class="contact-modal-card-label">${w.label || 'WhatsApp Desk'}</span>
-              <span class="contact-modal-card-num">+${w.number}</span>
+              <span class="contact-modal-card-num">${displayNum}</span>
             </div>
             <div class="contact-modal-actions">
               <a href="${link}" target="_blank" rel="noopener noreferrer" class="contact-modal-btn-act whatsapp-bg">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
                 <span>Chat on WhatsApp</span>
               </a>
-              <button type="button" class="contact-modal-btn-copy" data-copy="+${w.number}" data-msg="WhatsApp number copied!">
+              <button type="button" class="contact-modal-btn-copy" data-copy="${displayNum}" data-msg="WhatsApp number copied!">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>
                 <span>Copy</span>
               </button>
@@ -884,10 +893,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const cardsHtml = phones.map(p => {
         const telLink = `tel:${p.number.replace(/\s+/g, '')}`;
         return `
-          <div class="contact-modal-card">
+          <div class="contact-modal-card${p.primary ? ' is-primary' : ''}">
             <div class="contact-modal-card-info">
               <span class="contact-modal-card-label">${p.label || 'Front Desk'}</span>
-              <span class="contact-modal-card-num">${p.number}</span>
+              <span class="contact-modal-card-num">${formatDisplayNumber(p.number)}</span>
             </div>
             <div class="contact-modal-actions">
               <a href="${telLink}" class="contact-modal-btn-act">
@@ -1270,10 +1279,14 @@ document.addEventListener('DOMContentLoaded', () => {
     container.innerHTML = set1 + set2 + set3;
   }
 
-  // 7. Render Membership Pricing Plans
+  // 7. Render Membership Pricing Plans + Separate Personal Training Strip
   function renderPlans() {
     const container = document.getElementById('plans-container');
+    const ptContainer = document.getElementById('personal-training-strip');
     if (!container || !state.plans.length) return;
+
+    const regularPlans = state.plans.filter(p => p.category !== 'addon');
+    const addonPlans = state.plans.filter(p => p.category === 'addon');
 
     const createPlanHTML = (plan, isClone = false) => {
       const waUrl = `https://wa.me/${state.gymInfo?.contact?.whatsapp || '917903613246'}?text=${encodeURIComponent(plan.whatsappPrefill)}`;
@@ -1313,6 +1326,7 @@ document.addEventListener('DOMContentLoaded', () => {
             `}
             <div class="price-cycle">${plan.billingCycle}</div>
           </div>
+          ${plan.features && plan.features.length ? `
           <ul class="plan-features">
             ${plan.features.map(f => `
               <li class="${f.included ? 'included' : 'excluded'}">
@@ -1326,15 +1340,77 @@ document.addEventListener('DOMContentLoaded', () => {
               </li>
             `).join('')}
           </ul>
+          ` : ''}
         </div>
       `;
     };
 
     // Render 3 sets for infinite seamless mobile looping [clone, main, clone]
-    const set1 = state.plans.map(p => createPlanHTML(p, true)).join('');
-    const set2 = state.plans.map(p => createPlanHTML(p, false)).join('');
-    const set3 = state.plans.map(p => createPlanHTML(p, true)).join('');
+    const set1 = regularPlans.map(p => createPlanHTML(p, true)).join('');
+    const set2 = regularPlans.map(p => createPlanHTML(p, false)).join('');
+    const set3 = regularPlans.map(p => createPlanHTML(p, true)).join('');
     container.innerHTML = set1 + set2 + set3;
+
+    // Render unique addon plan(s) such as Personal Training below the carousel
+    if (ptContainer) {
+      if (!addonPlans.length) {
+        ptContainer.innerHTML = '';
+        ptContainer.style.display = 'none';
+      } else {
+        ptContainer.style.display = '';
+        const defaultWa = state.gymInfo?.contact?.whatsapps?.[0]?.number || state.gymInfo?.contact?.whatsapp || '917903613246';
+        ptContainer.innerHTML = addonPlans.map(plan => `
+          <div class="pt-highlight-card">
+            <div class="pt-highlight-info">
+              ${plan.badge ? `<span class="pt-highlight-eyebrow">${plan.badge}</span>` : ''}
+              <h3 class="pt-highlight-title">${plan.name}</h3>
+              <p class="pt-highlight-desc">${plan.description}</p>
+            </div>
+            <div class="pt-highlight-actions">
+              <div class="pt-highlight-price">
+                <span class="price-currency">${plan.currency}</span>
+                <span class="pt-price-figure">${plan.price}</span>
+                <span class="pt-price-cycle">${plan.billingCycle || '/ month'}</span>
+              </div>
+              <div class="pt-btn-group">
+                <a href="https://wa.me/${defaultWa}?text=${encodeURIComponent(plan.whatsappPrefill || '')}"
+                  target="_blank" rel="noopener noreferrer" class="btn btn-primary pt-enquire-btn">
+                  <span>${plan.ctaText || 'Enquire Now'}</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </a>
+                <a href="#coaches" class="btn btn-outline pt-profile-btn">
+                  <span>Trainer Profile</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        `).join('');
+
+        ptContainer.querySelectorAll('.pt-enquire-btn').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const waTrigger = document.getElementById('contact-main-whatsapp-btn');
+            if (waTrigger) {
+              e.preventDefault();
+              waTrigger.click();
+            }
+          });
+        });
+
+        ptContainer.querySelectorAll('.pt-profile-btn').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const target = document.getElementById('coaches');
+            if (target) {
+              e.preventDefault();
+              target.scrollIntoView({ behavior: 'smooth' });
+            }
+          });
+        });
+      }
+    }
   }
 
   // 8. Render Why Choose Us Section (From User Reference)
@@ -3029,8 +3105,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const plansTrack = document.getElementById('plans-container');
-    if (plansTrack && state.plans.length) {
-      setupInfiniteMobileTrack(plansTrack, state.plans.length, {
+    const regularPlansCount = state.plans.filter(p => p.category !== 'addon').length;
+    if (plansTrack && regularPlansCount) {
+      setupInfiniteMobileTrack(plansTrack, regularPlansCount, {
         sectionId: 'memberships'
       });
     }
@@ -3158,18 +3235,50 @@ document.addEventListener('DOMContentLoaded', () => {
       }, { passive: true });
     }
 
-    // Desktop QR Modal wiring (lazy-generates QR from gym-info.json googleReview URL)
+    // Desktop QR Modal wiring (preloads on desktop idle/hover so it opens instantly)
     if (qrBtn && qrModal) {
-      function openQrModal() {
-        const reviewUrl = state.gymInfo?.socials?.googleReview || tab?.getAttribute('href') || 'https://search.google.com/local/writereview?placeid=ChIJ22ov4czj9DkRJWHg0iO1GWk';
-        if (qrImg && !qrImg.getAttribute('src')) {
-          qrImg.setAttribute(
-            'src',
-            `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=8&data=${encodeURIComponent(reviewUrl)}`
-          );
+      const qrFrame = qrModal.querySelector('.review-qr-frame');
+      let qrPreloaded = false;
+
+      function getQrReviewUrl() {
+        return state.gymInfo?.socials?.googleReview || tab?.getAttribute('href') || 'https://search.google.com/local/writereview?placeid=ChIJ22ov4czj9DkRJWHg0iO1GWk';
+      }
+
+      function ensureQrLoaded() {
+        if (!qrImg || qrPreloaded) return;
+        qrPreloaded = true;
+        const reviewUrl = getQrReviewUrl();
+        const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&color=0f1316&bgcolor=ffffff&ecc=H&data=${encodeURIComponent(reviewUrl)}`;
+
+        qrImg.onload = () => {
+          qrImg.classList.add('is-loaded');
+          if (qrFrame) qrFrame.classList.add('is-loaded');
+        };
+        qrImg.onerror = () => {
+          if (qrFrame) qrFrame.classList.add('is-loaded');
+        };
+        qrImg.setAttribute('src', qrSrc);
+        if (qrImg.complete && qrImg.naturalWidth > 0) {
+          qrImg.classList.add('is-loaded');
+          if (qrFrame) qrFrame.classList.add('is-loaded');
         }
+      }
+
+      // Preload quietly on desktop only so mobile never fetches it
+      if (window.innerWidth > 768) {
+        if ('requestIdleCallback' in window) {
+          requestIdleCallback(ensureQrLoaded, { timeout: 2500 });
+        } else {
+          setTimeout(ensureQrLoaded, 1200);
+        }
+      }
+
+      qrBtn.addEventListener('mouseenter', ensureQrLoaded, { once: true });
+
+      function openQrModal() {
+        ensureQrLoaded();
         if (qrDirectLink) {
-          qrDirectLink.setAttribute('href', reviewUrl);
+          qrDirectLink.setAttribute('href', getQrReviewUrl());
         }
         qrModal.classList.add('active');
         qrModal.setAttribute('aria-hidden', 'false');

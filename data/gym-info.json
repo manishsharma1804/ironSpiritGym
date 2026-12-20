@@ -6,39 +6,41 @@
     "phones": [
       {
         "number": "+91 79036 13246",
-        "label": "Front Desk & Enquiries"
+        "label": "Primary • Membership & Training",
+        "primary": true
       },
       {
         "number": "+91 62048 38588",
-        "label": "Membership & Support"
+        "label": "Enquiry & Support"
       },
       {
         "number": "+91 85819 37278",
-        "label": "Trainer & Support Desk"
+        "label": "Enquiry & Support"
       }
     ],
     "whatsapps": [
       {
         "number": "917903613246",
-        "label": "Membership Enquiries",
-        "message": "Hi Iron Spirit Gym! I am interested in joining the gym in Kokar. Please share fee and timing details."
+        "label": "Primary • Membership & Training",
+        "primary": true,
+        "message": "Hi Iron Spirit Gym! I am interested in joining / personal training. Please share details."
       },
       {
         "number": "916204838588",
-        "label": "Membership & Support",
-        "message": "Hi Iron Spirit Gym! I am interested in joining the gym. Please share fee and timing details."
+        "label": "Enquiry & Support",
+        "message": "Hi Iron Spirit Gym! I have a question about memberships, timings, or facilities."
       },
       {
         "number": "918581937278",
-        "label": "Trainer & Timings Support",
-        "message": "Hi Iron Spirit Gym! I want information regarding gym slots and personal training."
+        "label": "Enquiry & Support",
+        "message": "Hi Iron Spirit Gym! I have a question about memberships, timings, or facilities."
       }
     ],
     "email": "ironspiritunisexgym@gmail.com"
   },
   "timings": {
     "weekdays": {
-      "slots": "5:00 AM – 11:00 AM & 3:30 PM – 8:30 PM"
+      "slots": "5:30 AM – 11:00 AM & 3:30 PM – 9:30 PM"
     },
     "sunday": {
       "slots": "Closed"

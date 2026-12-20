@@ -7,7 +7,7 @@
     "certifications": ["ACE Certified Personal Trainer", "K11 Certified Master Trainer", "Powerlifting Specialist"],
     "specialties": ["Powerlifting & Squat/Bench/Deadlift", "Hypertrophy Programming", "Injury Prehab"],
     "bio": "Specialized in natural bodybuilding mechanics and heavy compound lifts. Mentored over 300 athletes to hit lifetime PRs safely.",
-    "image": "https://images.unsplash.com/photo-1567013127542-490d757e51fc?auto=format&fit=crop&w=800&q=85",
+    "image": "data/Trainers/vikas.jpg",
     "socials": {
       "linkedin": "#",
       "instagram": "#"

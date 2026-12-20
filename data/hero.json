@@ -13,12 +13,12 @@
   "slides": [
     {
       "type": "image",
-      "src": "hero.jpg",
+      "src": "data/Hero/hero.jpg",
       "alt": "Iron Spirit Gym Official Emblem"
     },
     {
       "type": "video",
-      "src": "hero1.mp4",
+      "src": "data/Hero/hero1.mp4",
       "alt": "Olympic Barbells & Power Racks"
     }
   ]

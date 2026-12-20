@@ -4,8 +4,6 @@
             Deep Onyx Typography (#0f1316), Vibrant Crimson Red (#e82b35)
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800;900&family=Montserrat:wght@800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&family=Syne:wght@700;800;900&display=swap');
-
 :root {
   /* Studio Luxury Light Canvas & Surfaces */
   --bg: #f8f9fb;
@@ -2971,7 +2969,7 @@ a {
 .mag-watermark-logo {
   position: absolute;
   inset: 0;
-  background: url("../logo.png") no-repeat center center;
+  background: url("../assets/top_logo.png") no-repeat center center;
   background-size: 140px auto;
   opacity: 0.045;
   filter: grayscale(100%);
@@ -4710,7 +4708,7 @@ html.init-vault-open #preloader {
   width: 520px;
   height: 260px;
   max-width: 85vw;
-  background-image: url('../logo.png');
+  background-image: url('../assets/top_logo.png');
   background-repeat: no-repeat;
   background-position: center;
   background-size: contain;
@@ -5092,7 +5090,7 @@ ul#card-list li .card:hover {
 .center-circle-watermark {
   position: absolute;
   inset: 0;
-  background: url('../logo.png') no-repeat center center;
+  background: url('../assets/top_logo.png') no-repeat center center;
   background-size: 115px auto;
   opacity: 0.11;
   filter: grayscale(100%);
@@ -7877,5 +7875,110 @@ ul#card-list li .card:hover {
 
   .feedback-tab-star {
     font-size: 11px;
+  }
+}
+
+/* =========================================================
+   FACILITY HIGHLIGHTS ICON STRIP (CONFIRMED ESSENTIALS)
+   ========================================================= */
+.facility-highlights-strip {
+  margin-top: 28px;
+  padding: 20px 22px;
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 18px;
+  box-shadow: 0 8px 28px rgba(15, 19, 22, 0.04);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px 20px;
+}
+
+.facility-highlight-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 6px 8px;
+  border-radius: 12px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.facility-highlight-item:hover {
+  background: rgba(15, 19, 22, 0.025);
+  transform: translateY(-1px);
+}
+
+.facility-highlight-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  background: var(--red-muted);
+  border: 1px solid rgba(232, 43, 53, 0.16);
+  color: var(--red);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.facility-highlight-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.facility-highlight-text strong {
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.25;
+}
+
+.facility-highlight-text span {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  line-height: 1.3;
+}
+
+@media (max-width: 900px) {
+  .facility-highlights-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 14px;
+    padding: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .facility-highlights-strip {
+    margin-top: 20px;
+    padding: 14px 12px;
+    border-radius: 14px;
+    gap: 10px 8px;
+  }
+
+  .facility-highlight-item {
+    gap: 9px;
+    padding: 4px;
+  }
+
+  .facility-highlight-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+  }
+
+  .facility-highlight-icon svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .facility-highlight-text strong {
+    font-size: 0.79rem;
+  }
+
+  .facility-highlight-text span {
+    font-size: 0.7rem;
   }
 }

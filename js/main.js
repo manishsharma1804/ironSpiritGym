@@ -198,33 +198,13 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
-    // Pause auto-slide on hover, resume on mouse leave
+    // Touch swipe support on mobile (without pausing/restarting video on touch)
     if (heroSection) {
-      heroSection.addEventListener('mouseenter', () => {
-        if (slideTimer) {
-          clearTimeout(slideTimer);
-          slideTimer = null;
-        }
-        if (activeVideo) {
-          try { activeVideo.pause(); } catch (e) { }
-        }
-      });
-
-      heroSection.addEventListener('mouseleave', () => {
-        if (activeVideo) {
-          activeVideo.play().catch(() => { });
-        } else if (!slideTimer) {
-          slideTimer = setTimeout(nextSlide, 7000);
-        }
-      });
-
-      // Touch swipe support on mobile
       let touchStartX = 0;
       let touchEndX = 0;
 
       heroSection.addEventListener('touchstart', (e) => {
         touchStartX = e.changedTouches[0].screenX;
-        cleanupCurrent();
       }, { passive: true });
 
       heroSection.addEventListener('touchend', (e) => {
@@ -236,8 +216,6 @@ document.addEventListener('DOMContentLoaded', () => {
           } else {
             prevSlide();
           }
-        } else {
-          scheduleSlide();
         }
       }, { passive: true });
     }
@@ -1517,7 +1495,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             <!-- Center Core Medallion with top_logo.png -->
             <circle cx="60" cy="60" r="24" fill="#181c24" />
-            <image href="top_logo.png" xlink:href="top_logo.png" x="36" y="36" width="48" height="48" clip-path="url(#${clipId})" preserveAspectRatio="xMidYMid meet" class="mag-stamp-logo-img" />
+            <image href="assets/top_logo.png" xlink:href="assets/top_logo.png" x="36" y="36" width="48" height="48" clip-path="url(#${clipId})" preserveAspectRatio="xMidYMid meet" class="mag-stamp-logo-img" />
           </svg>
         </div>
       `;
@@ -2237,9 +2215,13 @@ document.addEventListener('DOMContentLoaded', () => {
   function initModals() {
     document.querySelectorAll('.modal-close-btn, .modal-backdrop').forEach(el => {
       el.addEventListener('click', (e) => {
-        if (e.target === el || el.classList.contains('modal-close-btn')) {
+        const isCloseBtn = el.classList.contains('modal-close-btn');
+        if (e.target === el || isCloseBtn) {
           const modal = el.closest('.modal-backdrop');
-          if (modal) closeModal(modal.id);
+          if (!modal) return;
+          // Offer poster popup closes only via its close button
+          if (modal.id === 'offer-modal' && !isCloseBtn) return;
+          closeModal(modal.id);
         }
       });
     });
@@ -2247,6 +2229,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         document.querySelectorAll('.modal-backdrop.open').forEach(modal => {
+          if (modal.id === 'offer-modal') return;
           closeModal(modal.id);
         });
       }
@@ -2806,7 +2789,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (mediaContainer) {
         if (item.type === 'video') {
-          const videoSrc = item.videoUrl || 'hero.mp4';
+          const videoSrc = item.videoUrl || 'data/Hero/hero1.mp4';
           const thumbSrc = item.thumbnail || item.image;
           const posterAttr = (thumbSrc && thumbSrc.trim() !== '') ? `poster="${thumbSrc}"` : '';
           mediaContainer.innerHTML = `

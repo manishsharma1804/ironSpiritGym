@@ -1,12 +1,12 @@
 {
   "isActive": true,
-  "showBanner": false,
-  "badge": "COMING SOON",
-  "bannerText": "🔥 RANCHI GET READY! Something Big is Lifting Soon in Kokar",
+  "showBanner": true,
+  "badge": "NOW OPEN",
+  "bannerText": "Iron Spirit Unisex Gym is Now Open in Kokar, Ranchi • Mon–Sat: 5:30 AM – 11:00 AM & 3:30 PM – 9:30 PM • Seasonal Offers Available",
   "popup": {
-    "imageDesktop": "",
-    "imageMobile": "",
-    "alt": "Iron Spirit Gym Ranchi - Coming Soon Launch Offer",
-    "link": "https://wa.me/917903613246?text=Hi%20Iron%20Spirit%20Gym!%20I%20want%20to%20pre-book%20for%20the%20Grand%20Opening%20at%20Kokar,%20Ranchi."
+    "imageDesktop": "data/Offers/offer-desktop.jpg",
+    "imageMobile": "data/Offers/offer-mobile.jpg",
+    "alt": "Iron Spirit Unisex Gym Kokar, Ranchi - Membership Offer",
+    "link": "https://wa.me/917903613246?text=Hi%20Iron%20Spirit%20Gym!%20I%20want%20to%20know%20about%20current%20membership%20plans%20and%20offers%20at%20Kokar,%20Ranchi."
   }
 }

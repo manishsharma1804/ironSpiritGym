@@ -242,7 +242,7 @@ textarea::selection {
 
 @keyframes logo-fade-breathe {
   0% {
-    opacity: 0.35;
+    opacity: 0.75;
     transform: scale(0.96);
     filter: drop-shadow(0 2px 10px rgba(255, 255, 255, 0.08));
   }
@@ -2969,7 +2969,7 @@ a {
 .mag-watermark-logo {
   position: absolute;
   inset: 0;
-  background: url("../assets/top_logo.png") no-repeat center center;
+  background: url("../assets/top_logo-384.webp") no-repeat center center;
   background-size: 140px auto;
   opacity: 0.045;
   filter: grayscale(100%);
@@ -4708,7 +4708,7 @@ html.init-vault-open #preloader {
   width: 520px;
   height: 260px;
   max-width: 85vw;
-  background-image: url('../assets/top_logo.png');
+  background-image: url('../assets/top_logo-384.webp');
   background-repeat: no-repeat;
   background-position: center;
   background-size: contain;
@@ -5090,7 +5090,7 @@ ul#card-list li .card:hover {
 .center-circle-watermark {
   position: absolute;
   inset: 0;
-  background: url('../assets/top_logo.png') no-repeat center center;
+  background: url('../assets/top_logo-384.webp') no-repeat center center;
   background-size: 115px auto;
   opacity: 0.11;
   filter: grayscale(100%);
@@ -7980,5 +7980,20 @@ ul#card-list li .card:hover {
 
   .facility-highlight-text span {
     font-size: 0.7rem;
+  }
+}
+
+/* Offset shared #section URL landings below the sticky header */
+main section[id] {
+  scroll-margin-top: 76px;
+}
+
+#hero {
+  scroll-margin-top: 0;
+}
+
+@media (max-width: 768px) {
+  main section[id] {
+    scroll-margin-top: 66px;
   }
 }

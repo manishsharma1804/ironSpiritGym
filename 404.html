@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Wrong Turn | Iron Spirit Gym</title>
+  <meta name="description" content="This page took a rest day. Head back home to Iron Spirit Gym and let's get your workout started." />
+  <meta name="robots" content="noindex, follow" />
+  <meta name="theme-color" content="#080a0d" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap"
+    rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #080a0d;
+      --card: rgba(18, 22, 27, 0.9);
+      --border: rgba(255, 255, 255, 0.09);
+      --red: #e82b35;
+      --red-hover: #d11f29;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(232, 43, 53, 0.16), transparent 48%),
+        radial-gradient(circle at 85% 90%, rgba(232, 43, 53, 0.08), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 500px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 46px 32px;
+      text-align: center;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.6);
+    }
+
+    .brand {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 24px;
+      text-decoration: none;
+    }
+
+    .brand-name {
+      font-family: 'Manrope', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #ffffff;
+      text-transform: lowercase;
+    }
+
+    .brand-name span {
+      color: var(--red);
+    }
+
+    .brand-sub {
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .logo-wrap {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      padding: 4px;
+      background: rgba(232, 43, 53, 0.12);
+      border: 1px solid rgba(232, 43, 53, 0.3);
+      box-shadow: 0 0 32px rgba(232, 43, 53, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .code {
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(4.4rem, 17vw, 6.4rem);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.05em;
+      color: #ffffff;
+      margin-bottom: 14px;
+    }
+
+    .code span {
+      color: var(--red);
+    }
+
+    .eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(1.35rem, 4.2vw, 1.75rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    p.lead {
+      font-size: 0.95rem;
+      line-height: 1.65;
+      color: var(--muted);
+      max-width: 390px;
+      margin: 0 auto 30px;
+    }
+
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 14px 28px;
+      border-radius: 999px;
+      background: var(--red);
+      color: #ffffff;
+      font-size: 0.94rem;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 10px 28px rgba(232, 43, 53, 0.35);
+      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-home:hover {
+      background: var(--red-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(232, 43, 53, 0.45);
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 36px 22px;
+      }
+
+      .btn-home {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <a href="./" class="brand" data-home>
+      <span class="brand-name">iron <span>spirit</span></span>
+      <span class="brand-sub">Unisex Gym, Ranchi</span>
+    </a>
+
+    <div class="logo-wrap">
+      <img src="assets/favicon-192x192.png" alt="Iron Spirit Gym Logo" data-src="assets/favicon-192x192.png" />
+    </div>
+
+    <div class="code" aria-hidden="true">4<span>0</span>4</div>
+    <p class="eyebrow">Wrong turn, champ</p>
+    <h1>This Page Took a Rest Day.</h1>
+    <p class="lead">
+      You stepped off the workout floor — no worries, the iron is still waiting. Let's head back home and crush your next set.
+    </p>
+
+    <a href="./" class="btn-home" data-home>
+      <span>Back to Home</span>
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+        <polyline points="12 5 19 12 12 19"></polyline>
+      </svg>
+    </a>
+  </main>
+
+  <script>
+    (function () {
+      var parts = window.location.pathname.split('/').filter(Boolean);
+      var base = (window.location.hostname.endsWith('github.io') && parts.length > 0)
+        ? '/' + parts[0] + '/'
+        : '/';
+      document.querySelectorAll('[data-home]').forEach(function (el) {
+        el.setAttribute('href', base);
+      });
+      document.querySelectorAll('[data-src]').forEach(function (el) {
+        el.setAttribute('src', base + el.getAttribute('data-src'));
+      });
+    })();
+  </script>
+</body>
+</html>

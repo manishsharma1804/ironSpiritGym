@@ -13,8 +13,13 @@
   "slides": [
     {
       "type": "image",
-      "src": "data/Hero/hero.jpg",
-      "alt": "Iron Spirit Gym Official Emblem"
+      "src": "data/Hero/hero.webp",
+      "alt": "Iron Spirit Unisex Gym Floor"
+    },
+    {
+      "type": "image",
+      "src": "data/Hero/hero1.webp",
+      "alt": "Iron Spirit Unisex Gym Equipment"
     },
     {
       "type": "video",

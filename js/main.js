@@ -389,6 +389,7 @@ document.addEventListener('DOMContentLoaded', () => {
     renderFAQs();
     initMobileNav();
     initMobileBottomNav();
+    initSectionUrlSync();
     initHeaderScrollState();
     initModals();
     initHorizontalCarousels();
@@ -980,8 +981,10 @@ document.addEventListener('DOMContentLoaded', () => {
         linkEl.href = popup.link || fallbackWa;
       }
 
-      // Show offer poster popup on every visit / reload (skip if vault is directly requested)
-      if (!window.location.hash.includes('#gallery-vault')) {
+      // Show offer poster popup on normal visits (skip when opening a specific #section or #gallery-vault link)
+      const initialHash = window.location.hash;
+      const isDeepSectionLink = Boolean(initialHash && initialHash !== '#' && initialHash !== '#hero');
+      if (!isDeepSectionLink) {
         setTimeout(() => {
           openModal('offer-modal');
         }, 2500);
@@ -1383,6 +1386,9 @@ document.addEventListener('DOMContentLoaded', () => {
             const target = document.getElementById('coaches');
             if (target) {
               e.preventDefault();
+              if (typeof window.setActiveSectionHash === 'function') {
+                window.setActiveSectionHash('coaches');
+              }
               target.scrollIntoView({ behavior: 'smooth' });
             }
           });
@@ -1495,7 +1501,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             <!-- Center Core Medallion with top_logo.png -->
             <circle cx="60" cy="60" r="24" fill="#181c24" />
-            <image href="assets/top_logo.png" xlink:href="assets/top_logo.png" x="36" y="36" width="48" height="48" clip-path="url(#${clipId})" preserveAspectRatio="xMidYMid meet" class="mag-stamp-logo-img" />
+            <image href="assets/top_logo-384.webp" xlink:href="assets/top_logo-384.webp" x="36" y="36" width="48" height="48" clip-path="url(#${clipId})" preserveAspectRatio="xMidYMid meet" class="mag-stamp-logo-img" />
           </svg>
         </div>
       `;
@@ -2946,7 +2952,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    // Smooth scroll for in-page anchor links
+    // Smooth scroll for in-page anchor links + update shareable URL hash
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       anchor.addEventListener('click', function (e) {
         const href = this.getAttribute('href');
@@ -2954,11 +2960,88 @@ document.addEventListener('DOMContentLoaded', () => {
           const target = document.querySelector(href);
           if (target) {
             e.preventDefault();
+            if (typeof window.setActiveSectionHash === 'function') {
+              window.setActiveSectionHash(href.slice(1));
+            }
             target.scrollIntoView({ behavior: 'smooth' });
           }
         }
       });
     });
+  }
+
+  // 14b. Keep URL #hash in sync with visible section so users can copy & share any section URL
+  function initSectionUrlSync() {
+    const sections = Array.from(document.querySelectorAll('main section[id]'));
+    if (!sections.length) return;
+
+    const baseUrl = window.location.pathname + window.location.search;
+    let suppressUntil = 0;
+
+    function applySectionHash(sectionId, fromUserClick = false) {
+      if (!sectionId) return;
+      if (document.body.classList.contains('modal-open')) return;
+      if (window.location.hash === '#gallery-vault') return;
+
+      if (fromUserClick) {
+        suppressUntil = Date.now() + 900;
+      }
+
+      const nextUrl = sectionId === 'hero' ? baseUrl : `${baseUrl}#${sectionId}`;
+      const targetHash = sectionId === 'hero' ? '' : `#${sectionId}`;
+      if (window.location.hash !== targetHash) {
+        try {
+          history.replaceState(null, '', nextUrl);
+        } catch (err) { }
+      }
+    }
+
+    window.setActiveSectionHash = (sectionId) => applySectionHash(sectionId, true);
+
+    // If visitor opened a direct #section link, re-align after dynamic content finishes rendering
+    const initialHash = window.location.hash;
+    if (initialHash && initialHash !== '#' && initialHash !== '#hero' && initialHash !== '#gallery-vault') {
+      const targetEl = document.getElementById(initialHash.slice(1));
+      if (targetEl) {
+        suppressUntil = Date.now() + 1000;
+        requestAnimationFrame(() => {
+          setTimeout(() => {
+            targetEl.scrollIntoView({ behavior: 'auto' });
+          }, 80);
+        });
+      }
+    }
+
+    // Track visible section cleanly via IntersectionObserver (zero scroll-layout thrashing)
+    if ('IntersectionObserver' in window) {
+      const ratios = new Map();
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          ratios.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
+        });
+
+        if (Date.now() < suppressUntil) return;
+        if (document.body.classList.contains('modal-open')) return;
+        if (window.location.hash === '#gallery-vault') return;
+
+        let bestId = null;
+        let bestRatio = 0;
+        for (const [id, ratio] of ratios.entries()) {
+          if (ratio > bestRatio) {
+            bestRatio = ratio;
+            bestId = id;
+          }
+        }
+        if (bestId && bestRatio >= 0.18) {
+          applySectionHash(bestId, false);
+        }
+      }, {
+        rootMargin: '-25% 0px -45% 0px',
+        threshold: [0, 0.18, 0.35, 0.6]
+      });
+
+      sections.forEach(sec => observer.observe(sec));
+    }
   }
 
   // 14c. App-Like Mobile Bottom Navigation (Zero-Lag ScrollSpy & Auto-Centering Tabs)
